@@ -1,0 +1,95 @@
+<div class="bm">
+  <nav class="bm-nav">
+    <div class="bm-nav__brand">🏫 BrightMinds School</div>
+    <ul class="bm-nav__links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#admissions" class="bm-btn">Apply Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="bm-hero">
+    <div class="bm-container bm-hero__inner">
+      <div class="bm-hero__content">
+        <span class="bm-hero__tag">🌟 CBSE Affiliated | Est. 2005</span>
+        <h1>Nurturing Bright<br>Minds for a<br>Better Tomorrow</h1>
+        <p>A premier school committed to academic excellence, character building, and holistic development of every child.</p>
+        <div class="bm-hero__btns">
+          <a href="#admissions" class="bm-btn bm-btn--lg">Apply for Admission</a>
+          <a href="#programs" class="bm-btn bm-btn--outline">Our Programs</a>
+        </div>
+        <div class="bm-hero__stats">
+          <div><span>2500+</span>Students</div>
+          <div><span>150+</span>Teachers</div>
+          <div><span>98%</span>Board Results</div>
+          <div><span>20+</span>Years</div>
+        </div>
+      </div>
+      <div class="bm-hero__visual">🏫</div>
+    </div>
+  </section>
+
+  <section class="bm-programs section" id="programs">
+    <div class="bm-container">
+      <h2 class="bm-title">Academic Programs</h2>
+      <div class="bm-programs__grid">
+        @for (p of programs; track p.name) {
+          <div class="bm-program">
+            <div class="bm-program__icon">{{ p.icon }}</div>
+            <h3>{{ p.name }}</h3>
+            <span class="bm-program__age">{{ p.age }}</span>
+            <p>{{ p.desc }}</p>
+            <a href="#admissions" class="bm-program__link">Learn More →</a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-facilities section" id="facilities">
+    <div class="bm-container">
+      <h2 class="bm-title">World-Class Facilities</h2>
+      <div class="bm-facilities__grid">
+        @for (f of facilities; track f) {
+          <div class="bm-facility">{{ f }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-admissions section" id="admissions">
+    <div class="bm-container">
+      <div class="bm-admissions__inner">
+        <div class="bm-admissions__info">
+          <h2>Admissions Open 2024–25</h2>
+          <p>Join our family of 2500+ students and give your child the best start in life.</p>
+          <div class="bm-admissions__steps">
+            <div class="bm-step"><span>1</span>Fill Online Form</div>
+            <div class="bm-step"><span>2</span>Entrance Test</div>
+            <div class="bm-step"><span>3</span>Interview</div>
+            <div class="bm-step"><span>4</span>Admission Confirmed</div>
+          </div>
+          <div class="bm-admissions__contact">
+            <div>📍 Sector 15, Noida, UP</div>
+            <div>📞 +91 120 456 7890</div>
+            <div>✉️ admissions&#64;brightminds.edu.in</div>
+          </div>
+        </div>
+        <form class="bm-admissions__form">
+          <input type="text" placeholder="Student Name" />
+          <input type="text" placeholder="Parent Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Select Class</option>@for (p of programs; track p.name) { <option>{{ p.name }}</option> }</select>
+          <textarea placeholder="Any specific requirements..." rows="3"></textarea>
+          <button type="submit" class="bm-btn bm-btn--full">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bm-footer">
+    <p>🏫 BrightMinds School © 2024 | CBSE Affiliated | Noida, UP</p>
+  </footer>
+</div>

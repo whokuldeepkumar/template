@@ -1,0 +1,115 @@
+<div class="or">
+  <nav class="or-nav">
+    <div class="or-nav__brand">🌊 OCEAN RESORT</div>
+    <ul class="or-nav__links">
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact" class="or-btn or-btn--primary">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="or-hero">
+    <div class="or-hero__waves">
+      <div class="or-wave or-wave--1"></div>
+      <div class="or-wave or-wave--2"></div>
+      <div class="or-wave or-wave--3"></div>
+    </div>
+    <div class="or-hero__content">
+      <div class="or-hero__glass">
+        <span class="or-hero__tag">🌴 Beachfront Paradise</span>
+        <h1>Dive Into<br><span>Ocean Bliss</span></h1>
+        <p>Crystal clear waters, pristine beaches, and world-class amenities await you at Ocean Resort.</p>
+        <div class="or-hero__btns">
+          <a href="#packages" class="or-btn or-btn--primary">Explore Packages</a>
+          <a href="#activities" class="or-btn or-btn--glass">View Activities</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="or-packages section" id="packages">
+    <div class="or-container">
+      <div class="or-header">
+        <span class="or-tag">Holiday Packages</span>
+        <h2>Choose Your Perfect Getaway</h2>
+        <p>All-inclusive packages designed for unforgettable ocean experiences</p>
+      </div>
+      <div class="or-packages__grid">
+        @for (pkg of packages; track pkg.name; let i = $index) {
+          <div class="or-pkg-card" [class.or-pkg-card--featured]="i === 1">
+            @if (i === 1) { <div class="or-pkg-card__badge">Most Popular</div> }
+            <div class="or-pkg-card__nights">{{ pkg.nights }} Nights</div>
+            <h3>{{ pkg.name }}</h3>
+            <div class="or-pkg-card__price">{{ pkg.price }}<small>/person</small></div>
+            <ul class="or-pkg-card__perks">
+              @for (p of pkg.perks; track p) {
+                <li>✓ {{ p }}</li>
+              }
+            </ul>
+            <button class="or-btn or-btn--primary or-btn--full">Book This Package</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="or-activities section" id="activities">
+    <div class="or-container">
+      <div class="or-header or-header--light">
+        <span class="or-tag or-tag--light">Fun & Adventure</span>
+        <h2>Resort Activities</h2>
+      </div>
+      <div class="or-activities__grid">
+        @for (a of activities; track a) {
+          <div class="or-activity">{{ a }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="or-gallery section" id="gallery">
+    <div class="or-container">
+      <div class="or-header">
+        <span class="or-tag">Visual Tour</span>
+        <h2>Resort Gallery</h2>
+      </div>
+      <div class="or-gallery__grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="or-gallery__item">
+            <div class="or-gallery__inner">🏖️</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="or-contact section" id="contact">
+    <div class="or-container">
+      <div class="or-contact__glass">
+        <div class="or-contact__info">
+          <h2>Ready for Your Ocean Escape?</h2>
+          <p>Contact our resort specialists to plan your perfect vacation</p>
+          <div class="or-contact__details">
+            <div>📍 Kovalam Beach, Kerala, India</div>
+            <div>📞 +91 471 234 5678</div>
+            <div>✉️ hello&#64;oceanresort.in</div>
+          </div>
+        </div>
+        <form class="or-contact__form">
+          <input type="text" placeholder="Full Name" />
+          <input type="email" placeholder="Email" />
+          <input type="date" />
+          <select><option>Select Package</option><option>Sunrise Escape</option><option>Ocean Bliss</option><option>Paradise Week</option></select>
+          <button type="submit" class="or-btn or-btn--primary or-btn--full">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="or-footer">
+    <div class="or-container">
+      <p>🌊 Ocean Resort © 2024 | Beachfront Paradise, Kerala</p>
+    </div>
+  </footer>
+</div>

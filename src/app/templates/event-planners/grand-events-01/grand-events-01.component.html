@@ -1,0 +1,74 @@
+<div class="ge">
+  <nav class="ge-nav">
+    <div class="ge-nav__brand">🎉 Grand Events Co.</div>
+    <ul class="ge-nav__links">
+      <li><a href="#events">Events</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="ge-btn">Plan My Event</a></li>
+    </ul>
+  </nav>
+
+  <section class="ge-hero">
+    <div class="ge-hero__content">
+      <span class="ge-hero__tag">✨ Mumbai's #1 Event Planners</span>
+      <h1>We Make Your<br>Events <span>Unforgettable</span></h1>
+      <p>From intimate gatherings to grand celebrations — we craft experiences that last a lifetime.</p>
+      <div class="ge-hero__btns">
+        <a href="#packages" class="ge-btn ge-btn--lg">View Packages</a>
+        <a href="#contact" class="ge-btn ge-btn--outline">Get Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ge-events section" id="events">
+    <div class="ge-container">
+      <h2 class="ge-title">Events We Plan</h2>
+      <div class="ge-events__grid">
+        @for (e of eventTypes; track e) {
+          <div class="ge-event-card">{{ e }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ge-packages section" id="packages">
+    <div class="ge-container">
+      <h2 class="ge-title">Our Packages</h2>
+      <div class="ge-packages__grid">
+        @for (pkg of packages; track pkg.name) {
+          <div class="ge-pkg" [class.ge-pkg--popular]="pkg.popular">
+            @if (pkg.popular) { <div class="ge-pkg__badge">⭐ Most Popular</div> }
+            <div class="ge-pkg__icon" [style.color]="pkg.color">★</div>
+            <h3>{{ pkg.name }}</h3>
+            <div class="ge-pkg__price">{{ pkg.price }}</div>
+            <ul>@for (e of pkg.events; track e) { <li>✓ {{ e }}</li> }</ul>
+            <button class="ge-btn ge-btn--full">Book Now</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ge-contact section" id="contact">
+    <div class="ge-container">
+      <div class="ge-contact__card">
+        <h2>Plan Your Dream Event</h2>
+        <p>Tell us about your event and we'll create a custom proposal</p>
+        <form class="ge-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Event Type</option>@for (e of eventTypes; track e) { <option>{{ e }}</option> }</select>
+          <input type="date" placeholder="Event Date" />
+          <input type="number" placeholder="Expected Guests" />
+          <button type="submit" class="ge-btn ge-btn--full">Get Free Quote</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ge-footer">
+    <p>🎉 Grand Events Co. © 2024 | Mumbai's Premier Event Planners</p>
+  </footer>
+</div>

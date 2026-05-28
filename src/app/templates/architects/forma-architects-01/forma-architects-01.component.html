@@ -1,0 +1,78 @@
+<div class="fa">
+  <nav class="fa-nav">
+    <div class="fa-nav__brand">FORMA</div>
+    <ul class="fa-nav__links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="fa-hero">
+    <div class="fa-hero__content">
+      <h1>Architecture<br>as <em>Art</em></h1>
+      <p>Minimal. Purposeful. Timeless. We design buildings that stand the test of time.</p>
+      <a href="#projects" class="fa-btn">View Projects</a>
+    </div>
+    <div class="fa-hero__grid">
+      @for (i of [1,2,3,4]; track i) {
+        <div class="fa-hero__cell" [class.fa-hero__cell--dark]="i % 2 === 0"></div>
+      }
+    </div>
+  </section>
+
+  <section class="fa-projects section" id="projects">
+    <div class="fa-container">
+      <h2 class="fa-title">Selected Works</h2>
+      <div class="fa-projects__grid">
+        @for (p of projects; track p.name) {
+          <div class="fa-project">
+            <div class="fa-project__visual">{{ p.icon }}</div>
+            <div class="fa-project__info">
+              <span class="fa-project__type">{{ p.type }} · {{ p.year }}</span>
+              <h3>{{ p.name }}</h3>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="fa-about section" id="about">
+    <div class="fa-container">
+      <div class="fa-about__grid">
+        <div>
+          <h2>We believe architecture<br>should serve humanity.</h2>
+          <p>Founded in 2010, Forma Architects is a Mumbai-based studio specializing in minimal, sustainable design. Our work spans residential, commercial and public spaces.</p>
+          <div class="fa-about__stats">
+            <div><span>80+</span>Projects</div>
+            <div><span>14</span>Awards</div>
+            <div><span>12</span>Countries</div>
+          </div>
+        </div>
+        <div class="fa-about__visual">🏛️</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fa-contact section" id="contact">
+    <div class="fa-container">
+      <h2 class="fa-title">Start a Project</h2>
+      <form class="fa-contact__form">
+        <input type="text" placeholder="Name" />
+        <input type="email" placeholder="Email" />
+        <textarea placeholder="Project brief..." rows="4"></textarea>
+        <button type="submit" class="fa-btn">Send Brief</button>
+      </form>
+      <div class="fa-contact__info">
+        <span>📍 Nariman Point, Mumbai</span>
+        <span>✉️ studio&#64;formaarchitects.in</span>
+        <span>📞 +91 22 4567 8901</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fa-footer">
+    <p>FORMA ARCHITECTS © 2024</p>
+  </footer>
+</div>

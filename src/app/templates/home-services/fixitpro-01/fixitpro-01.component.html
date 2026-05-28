@@ -1,0 +1,95 @@
+<div class="fp">
+  <nav class="fp-nav">
+    <div class="fp-nav__brand">🔧 FixItPro</div>
+    <ul class="fp-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#technicians">Technicians</a></li>
+      <li><a href="#book">Book Now</a></li>
+      <li><a href="#book" class="fp-btn">Book Service</a></li>
+    </ul>
+  </nav>
+
+  <section class="fp-hero">
+    <div class="fp-container fp-hero__inner">
+      <div class="fp-hero__content">
+        <span class="fp-hero__tag">⚡ Same Day Service Available</span>
+        <h1>Home Repairs,<br>Done Right</h1>
+        <p>Professional home services at your doorstep. Verified technicians, transparent pricing, guaranteed satisfaction.</p>
+        <div class="fp-hero__btns">
+          <a href="#book" class="fp-btn fp-btn--lg">Book a Service</a>
+          <a href="#services" class="fp-btn fp-btn--outline">View Services</a>
+        </div>
+        <div class="fp-hero__trust">
+          <span>✓ Verified Technicians</span>
+          <span>✓ Transparent Pricing</span>
+          <span>✓ 30-Day Warranty</span>
+        </div>
+      </div>
+      <div class="fp-hero__visual">🔧</div>
+    </div>
+  </section>
+
+  <section class="fp-services section" id="services">
+    <div class="fp-container">
+      <h2 class="fp-title">Our Services</h2>
+      <div class="fp-services__grid">
+        @for (s of services; track s.name) {
+          <div class="fp-service">
+            <div class="fp-service__icon">{{ s.icon }}</div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+            <span class="fp-service__price">{{ s.price }}</span>
+            <button class="fp-btn fp-btn--sm fp-btn--full">Book Now</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="fp-technicians section" id="technicians">
+    <div class="fp-container">
+      <h2 class="fp-title">Top Technicians</h2>
+      <div class="fp-technicians__grid">
+        @for (t of technicians; track t.name) {
+          <div class="fp-tech">
+            <div class="fp-tech__icon">{{ t.icon }}</div>
+            <div class="fp-tech__info">
+              <h3>{{ t.name }}</h3>
+              <span>{{ t.skill }}</span>
+              <div class="fp-tech__stats">
+                <span>⭐ {{ t.rating }}</span>
+                <span>{{ t.jobs }} jobs</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="fp-book section" id="book">
+    <div class="fp-container">
+      <div class="fp-book__card">
+        <h2>Book a Service</h2>
+        <p>Get a verified technician at your door within 2 hours</p>
+        <form class="fp-book__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone Number" />
+          <select><option>Select Service</option>@for (s of services; track s.name) { <option>{{ s.name }}</option> }</select>
+          <input type="text" placeholder="Your Address" />
+          <select><option>Preferred Time</option><option>Morning (8AM–12PM)</option><option>Afternoon (12PM–4PM)</option><option>Evening (4PM–8PM)</option></select>
+          <button type="submit" class="fp-btn fp-btn--full">Confirm Booking</button>
+        </form>
+        <div class="fp-book__contact">
+          <span>📞 +91 1800-XXX-XXXX</span>
+          <span>✉️ book&#64;fixitpro.in</span>
+          <span>🕐 7AM–10PM Daily</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fp-footer">
+    <p>🔧 FixItPro © 2024 | Home Services at Your Doorstep | Pan India</p>
+  </footer>
+</div>

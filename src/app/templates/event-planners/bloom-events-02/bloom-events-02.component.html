@@ -1,0 +1,73 @@
+<div class="be">
+  <nav class="be-nav">
+    <div class="be-nav__brand">🌸 Bloom Events Studio</div>
+    <ul class="be-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="be-btn">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="be-hero">
+    <div class="be-hero__content">
+      <span class="be-hero__tag">🌸 Elegant Event Studio</span>
+      <h1>Every Moment<br>Deserves to <em>Bloom</em></h1>
+      <p>We create elegant, floral-inspired events that tell your unique love story.</p>
+      <a href="#contact" class="be-btn be-btn--lg">Start Planning</a>
+    </div>
+  </section>
+
+  <section class="be-services section" id="services">
+    <div class="be-container">
+      <h2 class="be-title">Our Services</h2>
+      <div class="be-services__grid">
+        @for (s of services; track s.name) {
+          <div class="be-service">
+            <div class="be-service__icon">{{ s.icon }}</div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="be-testimonials section" id="testimonials">
+    <div class="be-container">
+      <h2 class="be-title">Happy Couples</h2>
+      <div class="be-testimonials__grid">
+        @for (t of testimonials; track t.name) {
+          <div class="be-testimonial">
+            <div class="be-testimonial__flowers">🌸🌺🌸</div>
+            <p>"{{ t.text }}"</p>
+            <div class="be-testimonial__author">
+              <strong>{{ t.name }}</strong>
+              <span>{{ t.event }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="be-contact section" id="contact">
+    <div class="be-container">
+      <div class="be-contact__card">
+        <h2>Let's Plan Together</h2>
+        <form class="be-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <input type="date" />
+          <textarea placeholder="Tell us about your dream event..." rows="4"></textarea>
+          <button type="submit" class="be-btn be-btn--full">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="be-footer">
+    <p>🌸 Bloom Events Studio © 2024 | Elegant Events, Pune</p>
+  </footer>
+</div>

@@ -1,0 +1,66 @@
+<div class="ud">
+  <nav class="ud-nav">
+    <div class="ud-nav__brand">⚡ URBAN DESIGN STUDIO</div>
+    <ul class="ud-nav__links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="ud-btn">Start Project</a></li>
+    </ul>
+  </nav>
+
+  <section class="ud-hero">
+    <div class="ud-hero__content">
+      <div class="ud-hero__neon">BOLD. DARK. URBAN.</div>
+      <h1>Interior Design<br>for the <span>Bold</span></h1>
+      <p>We create edgy, modern interiors that make a statement. Dark aesthetics, neon accents, raw materials.</p>
+      <a href="#work" class="ud-btn ud-btn--lg">See Our Work →</a>
+    </div>
+  </section>
+
+  <section class="ud-styles section" id="styles">
+    <div class="ud-container">
+      <h2 class="ud-title">Design Styles We Master</h2>
+      <div class="ud-styles__grid">
+        @for (s of styles; track s) {
+          <div class="ud-style-card">{{ s }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ud-work section" id="work">
+    <div class="ud-container">
+      <h2 class="ud-title">Recent Work</h2>
+      <div class="ud-work__grid">
+        @for (w of works; track w.title) {
+          <div class="ud-work-card">
+            <div class="ud-work-card__visual">{{ w.icon }}</div>
+            <div class="ud-work-card__body">
+              <h3>{{ w.title }}</h3>
+              <span>📍 {{ w.city }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ud-contact section" id="contact">
+    <div class="ud-container">
+      <div class="ud-contact__card">
+        <h2>Let's Build Something Bold</h2>
+        <form class="ud-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <textarea placeholder="Describe your project..." rows="4"></textarea>
+          <button type="submit" class="ud-btn ud-btn--full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ud-footer">
+    <p>⚡ Urban Design Studio © 2024 | Bold Interiors</p>
+  </footer>
+</div>

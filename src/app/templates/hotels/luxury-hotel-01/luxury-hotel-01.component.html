@@ -1,0 +1,195 @@
+<div class="lh">
+  <!-- Navbar -->
+  <nav class="lh-nav">
+    <div class="lh-nav__brand">✦ THE GRAND PALACE</div>
+    <ul class="lh-nav__links">
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#book" class="lh-nav__book">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="lh-hero" id="home">
+    <div class="lh-hero__overlay"></div>
+    <div class="lh-hero__content">
+      <span class="lh-hero__tag">★ 5-Star Luxury Resort</span>
+      <h1 class="lh-hero__title">Where Luxury<br>Meets Serenity</h1>
+      <p class="lh-hero__sub">Experience unparalleled elegance in the heart of paradise. Every moment crafted to perfection.</p>
+      <div class="lh-hero__actions">
+        <a href="#book" class="lh-btn lh-btn--gold">Reserve Your Stay</a>
+        <a href="#rooms" class="lh-btn lh-btn--outline">Explore Rooms</a>
+      </div>
+    </div>
+    <div class="lh-hero__scroll">↓ Scroll to Explore</div>
+  </section>
+
+  <!-- Booking Bar -->
+  <div class="lh-booking" id="book">
+    <div class="lh-booking__inner">
+      <div class="lh-booking__field">
+        <label>Check In</label>
+        <input type="date" />
+      </div>
+      <div class="lh-booking__field">
+        <label>Check Out</label>
+        <input type="date" />
+      </div>
+      <div class="lh-booking__field">
+        <label>Guests</label>
+        <select><option>2 Adults</option><option>1 Adult</option><option>2 Adults, 1 Child</option></select>
+      </div>
+      <div class="lh-booking__field">
+        <label>Room Type</label>
+        <select><option>Any Room</option><option>Deluxe Suite</option><option>Royal Suite</option></select>
+      </div>
+      <button class="lh-btn lh-btn--gold">Check Availability</button>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="lh-about section">
+    <div class="lh-container">
+      <div class="lh-about__grid">
+        <div class="lh-about__visual">
+          <div class="lh-about__img-main">🏰</div>
+          <div class="lh-about__badge">Est. 1998</div>
+          <div class="lh-about__stat"><span>500+</span>Happy Guests/Month</div>
+        </div>
+        <div class="lh-about__content">
+          <span class="lh-label">About The Grand Palace</span>
+          <h2>A Legacy of Luxury<br>& Hospitality</h2>
+          <p>Nestled amidst lush landscapes, The Grand Palace has been the epitome of luxury hospitality for over two decades. Our commitment to excellence ensures every guest experiences the finest in comfort, cuisine, and care.</p>
+          <p>From our award-winning spa to our Michelin-starred restaurant, every detail is curated to create memories that last a lifetime.</p>
+          <div class="lh-about__awards">
+            <div class="lh-award">🏆 Best Luxury Resort 2024</div>
+            <div class="lh-award">⭐ TripAdvisor Excellence</div>
+            <div class="lh-award">🌟 Forbes 5-Star</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section class="lh-rooms section" id="rooms">
+    <div class="lh-container">
+      <div class="lh-section-header">
+        <span class="lh-label">Accommodations</span>
+        <h2>Exquisite Rooms & Suites</h2>
+        <p>Each room is a sanctuary of comfort, designed with meticulous attention to detail</p>
+      </div>
+      <div class="lh-rooms__grid">
+        @for (room of rooms; track room.name) {
+          <div class="lh-room-card">
+            <div class="lh-room-card__icon">{{ room.icon }}</div>
+            <div class="lh-room-card__body">
+              <h3>{{ room.name }}</h3>
+              <p class="lh-room-card__size">{{ room.size }}</p>
+              <ul class="lh-room-card__features">
+                @for (f of room.features; track f) {
+                  <li>✓ {{ f }}</li>
+                }
+              </ul>
+              <div class="lh-room-card__footer">
+                <span class="lh-room-card__price">{{ room.price }}<small>/night</small></span>
+                <button class="lh-btn lh-btn--gold lh-btn--sm">Book Now</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="lh-amenities section" id="amenities">
+    <div class="lh-container">
+      <div class="lh-section-header lh-section-header--light">
+        <span class="lh-label lh-label--light">World-Class</span>
+        <h2>Premium Amenities</h2>
+      </div>
+      <div class="lh-amenities__grid">
+        @for (a of amenities; track a) {
+          <div class="lh-amenity">{{ a }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="lh-gallery section" id="gallery">
+    <div class="lh-container">
+      <div class="lh-section-header">
+        <span class="lh-label">Visual Journey</span>
+        <h2>Gallery</h2>
+      </div>
+      <div class="lh-gallery__grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="lh-gallery__item" [class.lh-gallery__item--large]="i === 1">
+            <div class="lh-gallery__placeholder">📸</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="lh-testimonials section">
+    <div class="lh-container">
+      <div class="lh-section-header">
+        <span class="lh-label">Guest Reviews</span>
+        <h2>What Our Guests Say</h2>
+      </div>
+      <div class="lh-testimonials__grid">
+        @for (t of testimonials; track t.name) {
+          <div class="lh-testimonial">
+            <div class="lh-testimonial__stars">★★★★★</div>
+            <p>"{{ t.text }}"</p>
+            <span class="lh-testimonial__name">— {{ t.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="lh-contact section" id="contact">
+    <div class="lh-container">
+      <div class="lh-contact__grid">
+        <div class="lh-contact__info">
+          <span class="lh-label">Get In Touch</span>
+          <h2>Contact Us</h2>
+          <div class="lh-contact__items">
+            <div class="lh-contact__item">📍 123 Palace Road, Goa, India 403001</div>
+            <div class="lh-contact__item">📞 +91 832 123 4567</div>
+            <div class="lh-contact__item">✉️ reservations&#64;grandpalace.com</div>
+            <div class="lh-contact__item">🕐 24/7 Concierge Service</div>
+          </div>
+        </div>
+        <form class="lh-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email Address" />
+          <input type="tel" placeholder="Phone Number" />
+          <textarea placeholder="Special Requests or Message" rows="4"></textarea>
+          <button type="submit" class="lh-btn lh-btn--gold">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="lh-footer">
+    <div class="lh-container">
+      <div class="lh-footer__inner">
+        <div class="lh-footer__brand">✦ THE GRAND PALACE</div>
+        <p>© 2024 The Grand Palace. All rights reserved.</p>
+        <div class="lh-footer__links">
+          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

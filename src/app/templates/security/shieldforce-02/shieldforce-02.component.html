@@ -1,0 +1,73 @@
+<div class="sf">
+  <nav class="sf-nav">
+    <div class="sf-nav__brand">⚔️ SHIELDFORCE</div>
+    <ul class="sf-nav__links">
+      <li><a href="#stats">Why Us</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="sf-btn">Get Protected</a></li>
+    </ul>
+  </nav>
+
+  <section class="sf-hero">
+    <div class="sf-container">
+      <div class="sf-hero__content">
+        <div class="sf-hero__tag">⚔️ SHIELDFORCE SECURITY</div>
+        <h1>Protecting What<br>Matters Most</h1>
+        <p>Modern security solutions with cutting-edge technology and highly trained personnel.</p>
+        <a href="#packages" class="sf-btn sf-btn--lg">View Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-stats section" id="stats">
+    <div class="sf-container">
+      <div class="sf-stats__grid">
+        @for (s of stats; track s.label) {
+          <div class="sf-stat">
+            <span>{{ s.value }}</span>
+            <p>{{ s.label }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-packages section" id="packages">
+    <div class="sf-container">
+      <h2 class="sf-title">Security Packages</h2>
+      <div class="sf-packages__grid">
+        @for (pkg of packages; track pkg.name) {
+          <div class="sf-pkg" [class.sf-pkg--popular]="pkg.popular">
+            @if (pkg.popular) { <div class="sf-pkg__badge">Recommended</div> }
+            <h3>{{ pkg.name }}</h3>
+            <div class="sf-pkg__price">{{ pkg.price }}</div>
+            <div class="sf-pkg__guards">{{ pkg.guards }} Security Personnel</div>
+            <ul>@for (f of pkg.features; track f) { <li>✓ {{ f }}</li> }</ul>
+            <button class="sf-btn sf-btn--full">Get Started</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-contact section" id="contact">
+    <div class="sf-container">
+      <div class="sf-contact__card">
+        <h2>Request a Security Consultation</h2>
+        <form class="sf-contact__form">
+          <input type="text" placeholder="Company Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Select Package</option>@for (p of packages; track p.name) { <option>{{ p.name }}</option> }</select>
+          <button type="submit" class="sf-btn sf-btn--full">Request Consultation</button>
+        </form>
+        <p>📞 24/7 Helpline: +91 1800-XXX-XXXX | ✉️ ops&#64;shieldforce.in</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sf-footer">
+    <p>⚔️ SHIELDFORCE © 2024 | Advanced Security Solutions</p>
+  </footer>
+</div>

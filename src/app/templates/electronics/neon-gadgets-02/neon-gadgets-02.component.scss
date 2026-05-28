@@ -1,0 +1,103 @@
+$neon: #00f5d4;
+$neon2: #7b2ff7;
+$dark: #050505;
+$dark2: #0d0d0d;
+
+.ng { font-family: 'Inter', sans-serif; background: $dark; color: white; .section { padding: 80px 0; } }
+.ng-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.ng-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px; background: rgba(5,5,5,0.95); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba($neon, 0.2);
+  &__brand { color: $neon; font-weight: 900; font-size: 1rem; letter-spacing: 0.1em;
+    text-shadow: 0 0 20px rgba($neon, 0.5); }
+  &__links { display: flex; align-items: center; gap: 28px;
+    a { color: rgba(255,255,255,0.6); font-size: 0.9rem; &:hover { color: $neon; } } }
+}
+
+.ng-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 4px;
+  font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  transition: all 0.3s; border: 1px solid $neon; font-family: inherit;
+  background: transparent; color: $neon;
+  &:hover { background: $neon; color: $dark; box-shadow: 0 0 20px rgba($neon, 0.4); }
+  &--lg { padding: 16px 36px; font-size: 1rem; }
+  &--sm { padding: 8px 16px; font-size: 0.8rem; }
+  &--full { width: 100%; justify-content: center; }
+}
+
+.ng-hero {
+  min-height: 100vh; background: $dark;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding-top: 80px; position: relative; overflow: hidden;
+
+  &::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba($neon, 0.05) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 20%, rgba($neon2, 0.08) 0%, transparent 50%);
+  }
+
+  &__content { position: relative; z-index: 1; max-width: 700px; padding: 0 24px; }
+
+  &__glitch {
+    font-size: 0.75rem; letter-spacing: 0.4em; color: $neon;
+    text-shadow: 0 0 20px rgba($neon, 0.8); margin-bottom: 24px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  h1 { font-size: clamp(3rem, 7vw, 6rem); font-weight: 900; line-height: 1.05; margin-bottom: 20px;
+    span { color: $neon; text-shadow: 0 0 40px rgba($neon, 0.6); } }
+  p { color: rgba(255,255,255,0.6); font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px; }
+}
+
+.ng-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 40px;
+  span { color: $neon; } }
+
+.ng-deals {
+  background: $dark2;
+  &__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+.ng-deal {
+  border: 1px solid rgba($neon, 0.2); border-radius: 12px; overflow: hidden; transition: all 0.3s;
+  &:hover { border-color: $neon; box-shadow: 0 0 30px rgba($neon, 0.15); transform: translateY(-4px); }
+  &__timer { background: rgba($neon, 0.1); padding: 8px 16px; font-size: 0.8rem; color: $neon; font-weight: 700; text-align: center; }
+  &__visual { height: 160px; background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  &__body { padding: 20px; }
+  h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  &__price { font-size: 1.2rem; font-weight: 800; color: $neon; margin-bottom: 4px; }
+  &__off { font-size: 0.8rem; color: #ff6b6b; font-weight: 700; margin-bottom: 16px; }
+}
+
+.ng-brands {
+  &__grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+}
+
+.ng-brand {
+  padding: 12px 24px; border: 1px solid rgba($neon, 0.2); border-radius: 8px;
+  font-weight: 700; font-size: 0.9rem; transition: all 0.3s; cursor: pointer;
+  &:hover { border-color: $neon; color: $neon; box-shadow: 0 0 16px rgba($neon, 0.2); }
+}
+
+.ng-contact {
+  background: $dark2;
+  &__card { max-width: 600px; margin: 0 auto; text-align: center;
+    h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; color: $neon; }
+    p { color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+    .ng-btn { margin-top: 24px; }
+  }
+}
+
+.ng-footer {
+  background: black; padding: 24px; text-align: center; border-top: 1px solid rgba($neon, 0.1);
+  p { color: rgba(255,255,255,0.3); font-size: 0.875rem; }
+}
+
+@media (max-width: 768px) {
+  .ng-nav { padding: 14px 20px; }
+  .ng-nav__links { display: none; }
+  .ng-deals__grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+}

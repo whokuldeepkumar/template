@@ -1,0 +1,100 @@
+$green: #38ef7d;
+$teal: #11998e;
+$bg: #f0fff8;
+$dark: #0a2e1a;
+
+.hc { font-family: 'Inter', sans-serif; .section { padding: 80px 0; } }
+.hc-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.hc-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px; background: white; box-shadow: 0 2px 16px rgba($teal, 0.1);
+  &__brand { color: $teal; font-weight: 800; font-size: 1.1rem; }
+  &__links { display: flex; align-items: center; gap: 28px;
+    a { color: #555; font-size: 0.9rem; &:hover { color: $teal; } } }
+}
+
+.hc-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 50px;
+  font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  transition: all 0.3s; border: none; font-family: inherit;
+  background: linear-gradient(135deg, $teal, $green); color: $dark;
+  &:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba($teal, 0.35); }
+  &--lg { padding: 16px 36px; font-size: 1rem; }
+  &--outline { background: transparent; border: 2px solid $teal; color: $teal;
+    &:hover { background: $teal; color: white; } }
+  &--full { width: 100%; justify-content: center; }
+}
+
+.hc-hero {
+  min-height: 100vh; background: linear-gradient(135deg, $dark 0%, #1a4a2e 100%);
+  display: flex; align-items: center; padding-top: 80px;
+
+  &__content { max-width: 700px; color: white; }
+
+  &__tag {
+    display: inline-block; padding: 6px 16px; background: rgba($green, 0.2);
+    border: 1px solid rgba($green, 0.3); border-radius: 50px;
+    font-size: 0.85rem; color: $green; margin-bottom: 24px;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+    span { color: $green; } }
+  p { color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px; max-width: 520px; }
+
+  &__btns { display: flex; gap: 16px; flex-wrap: wrap; }
+}
+
+.hc-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 40px; text-align: center; color: $dark; }
+
+.hc-services {
+  background: $bg;
+  &__grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+}
+
+.hc-service {
+  padding: 14px 24px; background: white; border-radius: 50px;
+  border: 2px solid rgba($teal, 0.2); font-weight: 600; font-size: 0.95rem; transition: all 0.3s;
+  &:hover { border-color: $teal; background: rgba($teal, 0.08); transform: translateY(-2px); }
+}
+
+.hc-plans {
+  &__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
+.hc-plan {
+  background: white; border-radius: 20px; padding: 36px; position: relative;
+  border: 2px solid transparent; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: all 0.3s;
+  &:hover { transform: translateY(-6px); }
+  &--popular { border-color: $teal; background: linear-gradient(135deg, #f0fff8, white); }
+  &__badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, $teal, $green); color: $dark; padding: 4px 16px;
+    border-radius: 50px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  h3 { font-size: 1.1rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+  &__price { font-size: 1.8rem; font-weight: 900; color: $teal; margin-bottom: 20px; }
+  ul { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;
+    li { font-size: 0.875rem; color: #555; } }
+}
+
+.hc-contact {
+  background: linear-gradient(135deg, $teal, $green);
+  &__inner { text-align: center; color: $dark;
+    h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    p { margin-bottom: 8px; font-weight: 500; }
+    .hc-btn { margin-top: 24px; background: $dark; color: $green;
+      &:hover { background: color-mix(in srgb, $dark 95%, white); } }
+  }
+}
+
+.hc-footer {
+  background: $dark; padding: 24px; text-align: center;
+  p { color: rgba(255,255,255,0.5); font-size: 0.875rem; }
+}
+
+@media (max-width: 992px) {
+  .hc-nav { padding: 14px 20px; }
+  .hc-nav__links { display: none; }
+  .hc-plans__grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+}

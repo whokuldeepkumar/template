@@ -1,0 +1,110 @@
+$orange: #ff6b35;
+$dark: #0d0d0d;
+$dark2: #1a1a1a;
+
+.mh { font-family: 'Inter', sans-serif; background: $dark; color: white; .section { padding: 80px 0; } }
+.mh-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.mh-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba($orange, 0.2);
+  &__brand { color: $orange; font-weight: 900; font-size: 1rem; letter-spacing: 0.1em; }
+  &__links { display: flex; align-items: center; gap: 28px;
+    a { color: rgba(255,255,255,0.7); font-size: 0.9rem; &:hover { color: $orange; } } }
+}
+
+.mh-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 6px;
+  font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  transition: all 0.3s; border: none; font-family: inherit;
+  background: $orange; color: white;
+  &:hover { background: color-mix(in srgb, $orange 90%, black); transform: translateY(-2px); box-shadow: 0 8px 24px rgba($orange, 0.4); }
+  &--lg { padding: 16px 36px; font-size: 1rem; }
+  &--ghost { background: transparent; border: 2px solid rgba(255,255,255,0.3); color: white;
+    &:hover { border-color: $orange; color: $orange; } }
+  &--sm { padding: 8px 16px; font-size: 0.8rem; }
+  &--full { width: 100%; justify-content: center; }
+}
+
+.mh-hero {
+  min-height: 100vh; background: linear-gradient(135deg, $dark 0%, $dark2 100%);
+  display: flex; align-items: center; padding-top: 80px;
+  position: relative; overflow: hidden;
+
+  &::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba($orange, 0.08) 0%, transparent 60%);
+  }
+
+  &__content { position: relative; z-index: 1; max-width: 700px; padding: 0 48px; }
+
+  &__eyebrow { font-size: 0.75rem; letter-spacing: 0.3em; color: $orange; margin-bottom: 24px; }
+
+  h1 { font-size: clamp(3rem, 7vw, 6rem); font-weight: 900; line-height: 1.05; margin-bottom: 20px;
+    span { color: $orange; text-shadow: 0 0 40px rgba($orange, 0.4); } }
+  p { color: rgba(255,255,255,0.6); font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+
+  &__btns { display: flex; gap: 16px; flex-wrap: wrap; }
+}
+
+.mh-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 40px; }
+
+.mh-services {
+  background: $dark2;
+  &__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+.mh-service {
+  padding: 20px; border: 1px solid rgba($orange, 0.2); border-radius: 8px;
+  font-weight: 700; text-align: center; transition: all 0.3s;
+  &:hover { border-color: $orange; color: $orange; transform: translateY(-4px); }
+}
+
+.mh-bikes {
+  &__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+.mh-bike {
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; transition: all 0.3s;
+  &:hover { border-color: rgba($orange, 0.4); transform: translateY(-4px); }
+  &__visual { height: 200px; background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+  &__body { padding: 20px; background: $dark2; }
+  &__type { font-size: 0.75rem; color: $orange; text-transform: uppercase; letter-spacing: 0.05em; }
+  h3 { font-size: 1.05rem; font-weight: 700; margin: 6px 0 12px; }
+  &__footer { display: flex; align-items: center; justify-content: space-between;
+    span { font-size: 1.1rem; font-weight: 800; color: $orange; } }
+}
+
+.mh-contact {
+  background: $dark2;
+  &__card { max-width: 520px; margin: 0 auto; text-align: center;
+    h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 28px; }
+    p { color: rgba(255,255,255,0.5); font-size: 0.875rem; margin-top: 20px; }
+  }
+  &__form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 0;
+    input, select {
+      padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; color: white; font-family: inherit; font-size: 0.9rem; outline: none;
+      &::placeholder { color: rgba(255,255,255,0.3); }
+      &:focus { border-color: $orange; }
+      option { background: $dark2; }
+    }
+  }
+}
+
+.mh-footer {
+  background: black; padding: 24px; text-align: center; border-top: 1px solid rgba($orange, 0.1);
+  p { color: rgba(255,255,255,0.4); font-size: 0.875rem; }
+}
+
+@media (max-width: 768px) {
+  .mh-nav { padding: 14px 20px; }
+  .mh-nav__links { display: none; }
+  .mh-hero__content { padding: 0 24px; }
+  .mh-services__grid { grid-template-columns: repeat(2, 1fr); }
+  .mh-bikes__grid { grid-template-columns: 1fr; }
+}

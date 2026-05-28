@@ -1,0 +1,145 @@
+<div class="sc">
+  <nav class="sc-nav">
+    <div class="sc-nav__brand">🦷 SmileCare Dental</div>
+    <ul class="sc-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#book" class="sc-btn sc-btn--primary">Book Appointment</a></li>
+    </ul>
+  </nav>
+
+  <section class="sc-hero">
+    <div class="sc-container sc-hero__inner">
+      <div class="sc-hero__content">
+        <span class="sc-badge">✓ Trusted by 10,000+ Patients</span>
+        <h1>Your Perfect Smile<br>Starts Here</h1>
+        <p>Advanced dental care with a gentle touch. We combine modern technology with compassionate service for the best patient experience.</p>
+        <div class="sc-hero__actions">
+          <a href="#book" class="sc-btn sc-btn--primary">Book Free Consultation</a>
+          <a href="#services" class="sc-btn sc-btn--outline">Our Services</a>
+        </div>
+        <div class="sc-hero__stats">
+          <div class="sc-stat"><span>10K+</span>Patients</div>
+          <div class="sc-stat"><span>15+</span>Years</div>
+          <div class="sc-stat"><span>98%</span>Satisfaction</div>
+        </div>
+      </div>
+      <div class="sc-hero__visual">
+        <div class="sc-hero__circle">
+          <div class="sc-hero__icon">🦷</div>
+          <div class="sc-hero__ring sc-hero__ring--1"></div>
+          <div class="sc-hero__ring sc-hero__ring--2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-services section" id="services">
+    <div class="sc-container">
+      <div class="sc-header">
+        <span class="sc-label">What We Offer</span>
+        <h2>Our Dental Services</h2>
+        <p>Comprehensive dental care for the whole family</p>
+      </div>
+      <div class="sc-services__grid">
+        @for (s of services; track s.name) {
+          <div class="sc-service-card">
+            <div class="sc-service-card__icon">{{ s.icon }}</div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+            <a href="#book" class="sc-service-card__link">Learn More →</a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-why section">
+    <div class="sc-container">
+      <div class="sc-why__grid">
+        <div class="sc-why__content">
+          <span class="sc-label">Why Choose Us</span>
+          <h2>Advanced Care,<br>Gentle Approach</h2>
+          <div class="sc-why__points">
+            <div class="sc-why__point"><span>✓</span><div><strong>State-of-the-art Equipment</strong><p>Latest digital X-rays, 3D scanning and laser dentistry</p></div></div>
+            <div class="sc-why__point"><span>✓</span><div><strong>Pain-Free Treatments</strong><p>Advanced anesthesia and sedation options available</p></div></div>
+            <div class="sc-why__point"><span>✓</span><div><strong>Flexible Appointments</strong><p>Evening and weekend slots available for your convenience</p></div></div>
+            <div class="sc-why__point"><span>✓</span><div><strong>Insurance Accepted</strong><p>We work with all major dental insurance providers</p></div></div>
+          </div>
+        </div>
+        <div class="sc-why__visual">
+          <div class="sc-why__card">
+            <div class="sc-why__emoji">😁</div>
+            <h3>Smile Transformation</h3>
+            <p>Before & After results that speak for themselves</p>
+            <div class="sc-why__before-after">
+              <div class="sc-ba"><span>Before</span><div class="sc-ba__img">😐</div></div>
+              <div class="sc-ba__arrow">→</div>
+              <div class="sc-ba"><span>After</span><div class="sc-ba__img">😁</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-team section" id="team">
+    <div class="sc-container">
+      <div class="sc-header">
+        <span class="sc-label">Meet the Experts</span>
+        <h2>Our Dental Team</h2>
+      </div>
+      <div class="sc-team__grid">
+        @for (doc of team; track doc.name) {
+          <div class="sc-team-card">
+            <div class="sc-team-card__avatar">👨‍⚕️</div>
+            <h3>{{ doc.name }}</h3>
+            <span class="sc-team-card__role">{{ doc.role }}</span>
+            <span class="sc-team-card__exp">{{ doc.exp }} experience</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-book section" id="book">
+    <div class="sc-container">
+      <div class="sc-book__inner">
+        <div class="sc-book__info">
+          <h2>Book Your Appointment</h2>
+          <p>Schedule a consultation with our dental experts today</p>
+          <div class="sc-book__contact">
+            <div>📞 +91 22 1234 5678</div>
+            <div>✉️ hello&#64;smilecare.in</div>
+            <div>📍 123 Dental Street, Mumbai</div>
+            <div>🕐 Mon–Sat: 9AM – 8PM</div>
+          </div>
+        </div>
+        <form class="sc-book__form" id="contact">
+          <div class="sc-form-row">
+            <input type="text" placeholder="First Name" />
+            <input type="text" placeholder="Last Name" />
+          </div>
+          <input type="email" placeholder="Email Address" />
+          <input type="tel" placeholder="Phone Number" />
+          <select>
+            <option>Select Service</option>
+            @for (s of services; track s.name) {
+              <option>{{ s.name }}</option>
+            }
+          </select>
+          <input type="date" />
+          <textarea placeholder="Any specific concerns?" rows="3"></textarea>
+          <button type="submit" class="sc-btn sc-btn--primary sc-btn--full">Confirm Appointment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sc-footer">
+    <div class="sc-container">
+      <p>🦷 SmileCare Dental © 2024 | Your Smile, Our Priority</p>
+    </div>
+  </footer>
+</div>

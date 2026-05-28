@@ -1,0 +1,106 @@
+<div class="li">
+  <nav class="li-nav">
+    <div class="li-nav__brand">✦ LUXE INTERIORS</div>
+    <ul class="li-nav__links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="li-btn li-btn--primary">Get Quote</a></li>
+    </ul>
+  </nav>
+
+  <section class="li-hero">
+    <div class="li-hero__content">
+      <span class="li-hero__tag">Award-Winning Interior Design Studio</span>
+      <h1>We Design Spaces<br>That <em>Inspire</em></h1>
+      <p>Transforming ordinary spaces into extraordinary experiences. Luxury residential and commercial interiors across India.</p>
+      <a href="#projects" class="li-btn li-btn--primary li-btn--lg">View Our Work</a>
+    </div>
+  </section>
+
+  <section class="li-services section" id="services">
+    <div class="li-container">
+      <div class="li-header">
+        <span class="li-label">What We Do</span>
+        <h2>Our Services</h2>
+      </div>
+      <div class="li-services__grid">
+        @for (s of services; track s; let i = $index) {
+          <div class="li-service-chip">
+            <span>{{ ['🏠','🏢','🔑','🎨','🪑','📋'][i] }}</span>
+            {{ s }}
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="li-projects section" id="projects">
+    <div class="li-container">
+      <div class="li-header">
+        <span class="li-label">Portfolio</span>
+        <h2>Featured Projects</h2>
+        <p>A curated selection of our finest work</p>
+      </div>
+      <div class="li-projects__grid">
+        @for (p of projects; track p.name) {
+          <div class="li-project-card">
+            <div class="li-project-card__visual">{{ p.icon }}</div>
+            <div class="li-project-card__body">
+              <span class="li-project-card__type">{{ p.type }}</span>
+              <h3>{{ p.name }}</h3>
+              <p>{{ p.area }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="li-process section">
+    <div class="li-container">
+      <div class="li-header li-header--center">
+        <span class="li-label">How We Work</span>
+        <h2>Our Design Process</h2>
+      </div>
+      <div class="li-process__steps">
+        <div class="li-step"><div class="li-step__num">01</div><h3>Consultation</h3><p>Understanding your vision and requirements</p></div>
+        <div class="li-step__arrow">→</div>
+        <div class="li-step"><div class="li-step__num">02</div><h3>Concept Design</h3><p>Creating mood boards and 3D visualizations</p></div>
+        <div class="li-step__arrow">→</div>
+        <div class="li-step"><div class="li-step__num">03</div><h3>Execution</h3><p>Bringing the design to life with precision</p></div>
+        <div class="li-step__arrow">→</div>
+        <div class="li-step"><div class="li-step__num">04</div><h3>Handover</h3><p>Final walkthrough and project completion</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="li-contact section" id="contact">
+    <div class="li-container">
+      <div class="li-contact__inner">
+        <div class="li-contact__info">
+          <span class="li-label">Let's Create Together</span>
+          <h2>Start Your Design Journey</h2>
+          <p>Tell us about your space and we'll craft a personalized design proposal.</p>
+          <div class="li-contact__details">
+            <div>📍 Design Studio, Bandra West, Mumbai</div>
+            <div>📞 +91 91036 12859</div>
+            <div>✉️ hello&#64;luxeinteriors.in</div>
+          </div>
+        </div>
+        <form class="li-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Project Type</option><option>Residential</option><option>Commercial</option><option>Hospitality</option></select>
+          <textarea placeholder="Tell us about your project..." rows="4"></textarea>
+          <button type="submit" class="li-btn li-btn--primary li-btn--full">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="li-footer">
+    <p>✦ Luxe Interiors © 2024 | Design Studio, Mumbai</p>
+  </footer>
+</div>

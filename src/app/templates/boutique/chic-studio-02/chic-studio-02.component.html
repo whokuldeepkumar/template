@@ -1,0 +1,69 @@
+<div class="cs">
+  <nav class="cs-nav">
+    <div class="cs-nav__brand">CHIC STUDIO</div>
+    <ul class="cs-nav__links">
+      <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#about">Brand Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="cs-btn">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="cs-hero">
+    <div class="cs-hero__content">
+      <div class="cs-hero__eyebrow">LUXURY FASHION STUDIO</div>
+      <h1>Wear Your<br>Confidence</h1>
+      <p>Editorial fashion for the bold and beautiful. Luxury pieces, curated for you.</p>
+      <a href="#lookbook" class="cs-btn cs-btn--lg">View Lookbook</a>
+    </div>
+  </section>
+
+  <section class="cs-lookbook section" id="lookbook">
+    <div class="cs-container">
+      <h2 class="cs-title">Lookbook</h2>
+      <div class="cs-lookbook__grid">
+        @for (l of lookbook; track l.season) {
+          <div class="cs-look">
+            <div class="cs-look__visual">{{ l.icon }}</div>
+            <div class="cs-look__body">
+              <span>{{ l.season }}</span>
+              <h3>{{ l.theme }}</h3>
+              <button class="cs-btn cs-btn--sm">View Collection</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-about section" id="about">
+    <div class="cs-container">
+      <div class="cs-about__inner">
+        <div class="cs-about__visual">👗</div>
+        <div class="cs-about__content">
+          <h2>Our Brand Story</h2>
+          <p>Chic Studio was born from a passion for luxury fashion that's accessible. We believe every woman deserves to feel extraordinary every day.</p>
+          <p>Our pieces are crafted from premium fabrics, designed by award-winning designers, and delivered to your doorstep.</p>
+          <div class="cs-sizes">
+            <span>Available Sizes:</span>
+            @for (s of sizes; track s) { <div class="cs-size">{{ s }}</div> }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-contact section" id="contact">
+    <div class="cs-container">
+      <div class="cs-contact__inner">
+        <h2>Get in Touch</h2>
+        <p>📍 Khan Market, New Delhi | 📞 +91 91036 12859 | ✉️ hello&#64;chicstudio.in</p>
+        <a href="#" class="cs-btn cs-btn--lg">Shop Online</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cs-footer">
+    <p>CHIC STUDIO © 2024 | Luxury Fashion, New Delhi</p>
+  </footer>
+</div>

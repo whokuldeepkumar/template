@@ -1,0 +1,92 @@
+<div class="sz">
+  <nav class="sz-nav">
+    <div class="sz-nav__brand">🚗 SPEEDZONE MOTORS</div>
+    <ul class="sz-nav__links">
+      <li><a href="#vehicles">Vehicles</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="sz-btn">Book Test Drive</a></li>
+    </ul>
+  </nav>
+
+  <section class="sz-hero">
+    <div class="sz-hero__content">
+      <span class="sz-hero__tag">🏆 Authorized Multi-Brand Dealer</span>
+      <h1>Drive Your<br><span>Dream Car</span></h1>
+      <p>500+ vehicles in stock. Best prices, easy finance, and hassle-free buying experience.</p>
+      <div class="sz-hero__btns">
+        <a href="#vehicles" class="sz-btn sz-btn--lg">Browse Vehicles</a>
+        <a href="#contact" class="sz-btn sz-btn--outline">Get Best Price</a>
+      </div>
+      <div class="sz-hero__stats">
+        <div><span>500+</span>Vehicles</div>
+        <div><span>15+</span>Brands</div>
+        <div><span>10K+</span>Happy Customers</div>
+        <div><span>0%</span>Finance Available</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sz-brands section" id="brands">
+    <div class="sz-container">
+      <h2 class="sz-title">Brands We Deal</h2>
+      <div class="sz-brands__grid">
+        @for (b of brands; track b) {
+          <div class="sz-brand">{{ b }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sz-vehicles section" id="vehicles">
+    <div class="sz-container">
+      <h2 class="sz-title">Featured Vehicles</h2>
+      <div class="sz-vehicles__grid">
+        @for (v of vehicles; track v.name) {
+          <div class="sz-vehicle">
+            <div class="sz-vehicle__visual">
+              @if (v.badge) { <div class="sz-vehicle__badge">{{ v.badge }}</div> }
+              {{ v.icon }}
+            </div>
+            <div class="sz-vehicle__body">
+              <span class="sz-vehicle__type">{{ v.type }} · {{ v.fuel }}</span>
+              <h3>{{ v.name }}</h3>
+              <div class="sz-vehicle__footer">
+                <span class="sz-vehicle__price">{{ v.price }}</span>
+                <button class="sz-btn sz-btn--sm">Enquire</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sz-contact section" id="contact">
+    <div class="sz-container">
+      <div class="sz-contact__inner">
+        <div class="sz-contact__info">
+          <h2>Book a Test Drive</h2>
+          <p>Experience your dream car before you buy</p>
+          <div class="sz-contact__details">
+            <div>📍 Auto Mall, NH-8, Gurgaon</div>
+            <div>📞 +91 124 456 7890</div>
+            <div>✉️ sales&#64;speedzonemotors.in</div>
+            <div>🕐 Mon–Sun: 9AM – 7PM</div>
+          </div>
+        </div>
+        <form class="sz-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone Number" />
+          <select><option>Select Vehicle</option>@for (v of vehicles; track v.name) { <option>{{ v.name }}</option> }</select>
+          <input type="date" />
+          <button type="submit" class="sz-btn sz-btn--full">Book Test Drive</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sz-footer">
+    <p>🚗 SpeedZone Motors © 2024 | Authorized Multi-Brand Dealer, Gurgaon</p>
+  </footer>
+</div>

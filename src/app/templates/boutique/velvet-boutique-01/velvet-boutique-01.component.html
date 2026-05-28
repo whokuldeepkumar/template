@@ -1,0 +1,67 @@
+<div class="vb">
+  <nav class="vb-nav">
+    <div class="vb-nav__brand">💜 VELVET BOUTIQUE</div>
+    <ul class="vb-nav__links">
+      @for (c of categories; track c) { <li><a href="#collections">{{ c }}</a></li> }
+      <li><a href="#contact" class="vb-btn">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="vb-hero">
+    <div class="vb-hero__content">
+      <span class="vb-hero__tag">New Season Collection</span>
+      <h1>Fashion That<br>Speaks <em>You</em></h1>
+      <p>Curated fashion for the modern woman. Trendy, affordable, and always in style.</p>
+      <div class="vb-hero__btns">
+        <a href="#collections" class="vb-btn vb-btn--lg">Shop Collection</a>
+        <a href="#contact" class="vb-btn vb-btn--outline">Book Styling Session</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vb-categories section">
+    <div class="vb-container">
+      <div class="vb-categories__strip">
+        @for (c of categories; track c) {
+          <div class="vb-cat">{{ c }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="vb-collections section" id="collections">
+    <div class="vb-container">
+      <h2 class="vb-title">Our Collections</h2>
+      <div class="vb-collections__grid">
+        @for (col of collections; track col.name) {
+          <div class="vb-collection">
+            <div class="vb-collection__visual">
+              <div class="vb-collection__tag">{{ col.tag }}</div>
+              {{ col.icon }}
+            </div>
+            <div class="vb-collection__body">
+              <h3>{{ col.name }}</h3>
+              <span>{{ col.items }} pieces</span>
+              <button class="vb-btn vb-btn--sm">Explore →</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="vb-contact section" id="contact">
+    <div class="vb-container">
+      <div class="vb-contact__inner">
+        <h2>Visit Our Store</h2>
+        <p>📍 Linking Road, Bandra, Mumbai | 📞 +91 91036 12859 | 🕐 11AM–9PM</p>
+        <p>✉️ hello&#64;velvetboutique.in | 📸 &#64;velvetboutique</p>
+        <a href="#" class="vb-btn vb-btn--lg">Follow on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="vb-footer">
+    <p>💜 VELVET BOUTIQUE © 2024 | Fashion Forward, Mumbai</p>
+  </footer>
+</div>

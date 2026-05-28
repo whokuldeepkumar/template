@@ -1,0 +1,68 @@
+<div class="hc">
+  <nav class="hc-nav">
+    <div class="hc-nav__brand">🏡 HomeCare Plus</div>
+    <ul class="hc-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#plans" class="hc-btn">Subscribe Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="hc-hero">
+    <div class="hc-container">
+      <div class="hc-hero__content">
+        <span class="hc-hero__tag">🏡 Complete Home Care Subscription</span>
+        <h1>Your Home,<br>Always <span>Perfect</span></h1>
+        <p>Subscribe to HomeCare Plus and get all home services on demand. One subscription, unlimited peace of mind.</p>
+        <div class="hc-hero__btns">
+          <a href="#plans" class="hc-btn hc-btn--lg">View Plans</a>
+          <a href="#services" class="hc-btn hc-btn--outline">All Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-services section" id="services">
+    <div class="hc-container">
+      <h2 class="hc-title">All Services Included</h2>
+      <div class="hc-services__grid">
+        @for (s of services; track s) {
+          <div class="hc-service">{{ s }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-plans section" id="plans">
+    <div class="hc-container">
+      <h2 class="hc-title">Subscription Plans</h2>
+      <div class="hc-plans__grid">
+        @for (plan of plans; track plan.name) {
+          <div class="hc-plan" [class.hc-plan--popular]="plan.popular">
+            @if (plan.popular) { <div class="hc-plan__badge">Best Value</div> }
+            <h3>{{ plan.name }}</h3>
+            <div class="hc-plan__price">{{ plan.price }}</div>
+            <ul>@for (s of plan.services; track s) { <li>✓ {{ s }}</li> }</ul>
+            <button class="hc-btn hc-btn--full">Subscribe Now</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-contact section" id="contact">
+    <div class="hc-container">
+      <div class="hc-contact__inner">
+        <h2>Get Started Today</h2>
+        <p>📍 Serving Bangalore, Mumbai, Delhi, Hyderabad</p>
+        <p>📞 +91 1800-XXX-XXXX | ✉️ hello&#64;homecareplus.in | 🕐 7AM–10PM</p>
+        <a href="#plans" class="hc-btn hc-btn--lg">Choose Your Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="hc-footer">
+    <p>🏡 HomeCare Plus © 2024 | Complete Home Care Subscription</p>
+  </footer>
+</div>

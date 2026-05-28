@@ -1,0 +1,82 @@
+<div class="pt">
+  <nav class="pt-nav">
+    <div class="pt-nav__brand">💼 Prime Tax Advisors</div>
+    <ul class="pt-nav__links">
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#timeline">Our Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="pt-btn pt-btn--primary">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <section class="pt-hero">
+    <div class="pt-container">
+      <div class="pt-hero__content">
+        <div class="pt-hero__tag">🏆 India's Most Trusted Tax Advisors</div>
+        <h1>Smart Tax Solutions<br>for Smart Businesses</h1>
+        <p>Maximize your savings with expert tax planning, compliance and advisory services tailored for your business.</p>
+        <div class="pt-hero__ctas">
+          <a href="#pricing" class="pt-btn pt-btn--primary pt-btn--lg">View Pricing Plans</a>
+          <a href="#contact" class="pt-btn pt-btn--ghost">Talk to Expert</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-pricing section" id="pricing">
+    <div class="pt-container">
+      <h2 class="pt-section-title">Simple, Transparent Pricing</h2>
+      <p class="pt-section-sub">Choose the plan that fits your business needs</p>
+      <div class="pt-pricing__grid">
+        @for (plan of plans; track plan.name) {
+          <div class="pt-plan" [class.pt-plan--popular]="plan.popular">
+            @if (plan.popular) { <div class="pt-plan__badge">Most Popular</div> }
+            <h3>{{ plan.name }}</h3>
+            <div class="pt-plan__price">{{ plan.price }}<small>{{ plan.period }}</small></div>
+            <ul class="pt-plan__features">
+              @for (f of plan.features; track f) {
+                <li>✓ {{ f }}</li>
+              }
+            </ul>
+            <button class="pt-btn pt-btn--primary pt-btn--full">Get Started</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-timeline section" id="timeline">
+    <div class="pt-container">
+      <h2 class="pt-section-title">Our Journey</h2>
+      <div class="pt-timeline__track">
+        @for (item of timeline; track item.year) {
+          <div class="pt-timeline__item">
+            <div class="pt-timeline__dot"></div>
+            <div class="pt-timeline__year">{{ item.year }}</div>
+            <div class="pt-timeline__event">{{ item.event }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-contact section" id="contact">
+    <div class="pt-container">
+      <div class="pt-contact__card">
+        <h2>Start Your Tax Journey Today</h2>
+        <p>Get a free 30-minute consultation with our senior tax advisor</p>
+        <form class="pt-contact__form">
+          <input type="text" placeholder="Full Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Select Plan</option>@for (p of plans; track p.name) { <option>{{ p.name }}</option> }</select>
+          <button type="submit" class="pt-btn pt-btn--primary pt-btn--full">Book Free Consultation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pt-footer">
+    <p>💼 Prime Tax Advisors © 2024 | Chartered Accountants | Delhi, India</p>
+  </footer>
+</div>

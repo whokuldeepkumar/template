@@ -1,0 +1,90 @@
+<div class="wc">
+  <nav class="wc-nav">
+    <div class="wc-nav__brand">🪵 WoodCraft Furniture</div>
+    <ul class="wc-nav__links">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="wc-btn">Visit Showroom</a></li>
+    </ul>
+  </nav>
+
+  <section class="wc-hero">
+    <div class="wc-container wc-hero__inner">
+      <div class="wc-hero__content">
+        <span class="wc-hero__tag">🌿 Handcrafted Since 1995</span>
+        <h1>Furniture That<br>Tells a Story</h1>
+        <p>Premium solid wood furniture crafted by master artisans. Each piece is unique, durable and built to last generations.</p>
+        <div class="wc-hero__btns">
+          <a href="#products" class="wc-btn wc-btn--lg">Shop Now</a>
+          <a href="#contact" class="wc-btn wc-btn--outline">Custom Order</a>
+        </div>
+      </div>
+      <div class="wc-hero__visual">🪵</div>
+    </div>
+  </section>
+
+  <section class="wc-categories section" id="categories">
+    <div class="wc-container">
+      <h2 class="wc-title">Shop by Category</h2>
+      <div class="wc-categories__grid">
+        @for (c of categories; track c.name) {
+          <div class="wc-cat-card">
+            <div class="wc-cat-card__icon">{{ c.icon }}</div>
+            <h3>{{ c.name }}</h3>
+            <span>{{ c.count }} items</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wc-products section" id="products">
+    <div class="wc-container">
+      <h2 class="wc-title">Featured Products</h2>
+      <div class="wc-products__grid">
+        @for (p of products; track p.name) {
+          <div class="wc-product">
+            <div class="wc-product__visual">{{ p.icon }}</div>
+            <div class="wc-product__body">
+              <span class="wc-product__material">{{ p.material }}</span>
+              <h3>{{ p.name }}</h3>
+              <div class="wc-product__footer">
+                <span class="wc-product__price">{{ p.price }}</span>
+                <button class="wc-btn wc-btn--sm">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wc-contact section" id="contact">
+    <div class="wc-container">
+      <div class="wc-contact__inner">
+        <div>
+          <h2>Visit Our Showroom</h2>
+          <p>Experience the quality in person at our 10,000 sqft showroom</p>
+          <div class="wc-contact__details">
+            <div>📍 Furniture Market, Kirti Nagar, Delhi</div>
+            <div>📞 +91 11 4567 8901</div>
+            <div>✉️ sales&#64;woodcraftfurniture.in</div>
+            <div>🕐 Mon–Sun: 10AM – 8PM</div>
+          </div>
+        </div>
+        <form class="wc-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <textarea placeholder="Custom furniture requirements..." rows="4"></textarea>
+          <button type="submit" class="wc-btn wc-btn--full">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wc-footer">
+    <p>🪵 WoodCraft Furniture © 2024 | Handcrafted Excellence, Delhi</p>
+  </footer>
+</div>

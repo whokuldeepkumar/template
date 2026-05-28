@@ -1,0 +1,102 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge">✨ 28 Premium Templates</span>
+      <h1 class="hero__title">
+        Professional Website Templates<br>
+        <span class="text-gradient">for Local Businesses</span>
+      </h1>
+      <p class="hero__subtitle">
+        Showcase your portfolio of stunning business websites. Hotels, Dental Clinics, CA Firms, Interior Designers & more — all in one place.
+      </p>
+      <div class="hero__search">
+        <span class="hero__search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Search templates, categories..."
+          [value]="searchQuery()"
+          (input)="onSearch($any($event.target).value)"
+          class="hero__search-input"
+        />
+        <button class="btn btn-primary">Search</button>
+      </div>
+      <div class="hero__actions">
+        <a routerLink="/category/hotels-resorts" class="btn btn-primary">Browse Templates →</a>
+        <a href="#categories" class="btn btn-outline">View Categories</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__card hero__card--1">🏨 Hotels</div>
+      <div class="hero__card hero__card--2">🦷 Dental</div>
+      <div class="hero__card hero__card--3">📊 CA Firms</div>
+      <div class="hero__card hero__card--4">🛋️ Interiors</div>
+      <div class="hero__card hero__card--5">🎉 Events</div>
+      <div class="hero__card hero__card--6">💻 Electronics</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="container">
+    <div class="hero__stats">
+      @for (stat of stats; track stat.label) {
+        <div class="hero__stat">
+          <span class="hero__stat-value">{{ stat.value }}</span>
+          <span class="hero__stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="badge">All Categories</span>
+      <h2 class="section-title">Browse by Business Type</h2>
+      <p class="section-subtitle">Choose from top business categories, each with unique premium templates</p>
+    </div>
+    <div class="categories-grid">
+      @for (cat of categories(); track cat.slug) {
+        <app-category-card [category]="cat" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="section featured-section" id="featured">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="badge">Hand-Picked</span>
+      <h2 class="section-title">Featured Templates</h2>
+      <p class="section-subtitle">Our most popular and visually stunning website templates</p>
+    </div>
+    <div class="grid-3">
+      @for (site of featured(); track site.slug) {
+        <app-website-card [website]="site" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-content">
+        <h2>Ready to Showcase Your Work?</h2>
+        <p>Browse all premium templates across 14+ business categories</p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/category/hotels-resorts" class="btn btn-white">Browse All Templates →</a>
+      </div>
+    </div>
+  </div>
+</section>

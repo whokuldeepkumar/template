@@ -1,0 +1,66 @@
+<div class="ng">
+  <nav class="ng-nav">
+    <div class="ng-nav__brand">💚 NEON GADGETS</div>
+    <ul class="ng-nav__links">
+      <li><a href="#deals">Flash Deals</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#deals" class="ng-btn">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="ng-hero">
+    <div class="ng-hero__content">
+      <div class="ng-hero__glitch">NEON GADGETS</div>
+      <h1>Next-Gen<br><span>Gadgets</span></h1>
+      <p>Cyberpunk-inspired tech store. Latest gadgets, flash deals, and exclusive drops.</p>
+      <a href="#deals" class="ng-btn ng-btn--lg">View Flash Deals ⚡</a>
+    </div>
+  </section>
+
+  <section class="ng-deals section" id="deals">
+    <div class="ng-container">
+      <h2 class="ng-title">⚡ Flash Deals</h2>
+      <div class="ng-deals__grid">
+        @for (d of flashDeals; track d.name) {
+          <div class="ng-deal">
+            <div class="ng-deal__timer">⏱ {{ d.timer }}</div>
+            <div class="ng-deal__visual">{{ d.icon }}</div>
+            <div class="ng-deal__body">
+              <h3>{{ d.name }}</h3>
+              <div class="ng-deal__price">{{ d.price }}</div>
+              <div class="ng-deal__off">{{ d.off }} OFF</div>
+              <button class="ng-btn ng-btn--full ng-btn--sm">Grab Deal</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ng-brands section" id="brands">
+    <div class="ng-container">
+      <h2 class="ng-title">Top Brands</h2>
+      <div class="ng-brands__grid">
+        @for (b of brands; track b) {
+          <div class="ng-brand">{{ b }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ng-contact section" id="contact">
+    <div class="ng-container">
+      <div class="ng-contact__card">
+        <h2>Get in Touch</h2>
+        <p>📍 Cyber Hub, Gurgaon | 📞 +91 124 987 6543 | ✉️ hello&#64;neongadgets.in</p>
+        <p>🚚 Free shipping on orders above ₹2,999 | 🔄 30-day returns</p>
+        <a href="#" class="ng-btn ng-btn--lg">Shop Online</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ng-footer">
+    <p>💚 NEON GADGETS © 2024 | Cyberpunk Tech Store, Gurgaon</p>
+  </footer>
+</div>

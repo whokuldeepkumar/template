@@ -1,0 +1,42 @@
+<section class="page-header">
+  <div class="container">
+    <span class="badge">All Categories</span>
+    <h1 class="page-header__title">Browse by Business Type</h1>
+    <p class="page-header__subtitle">Choose from {{ categories().length }} business categories, each with premium templates</p>
+
+    <div class="search-bar">
+      <span class="search-bar__icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search categories..."
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+      />
+      @if (searchQuery()) {
+        <button class="search-bar__clear" (click)="searchQuery.set('')">✕</button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="results-info">
+      <span>{{ filtered().length }} {{ filtered().length === 1 ? 'category' : 'categories' }} found</span>
+    </div>
+
+    @if (filtered().length) {
+      <div class="categories-grid">
+        @for (cat of filtered(); track cat.slug) {
+          <app-category-card [category]="cat" />
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span>🔍</span>
+        <h3>No categories found</h3>
+        <p>Try a different search term</p>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<div class="web-card">
+  <div class="web-card__preview">
+    <div class="web-card__preview-bg" [style.background]="'linear-gradient(135deg, ' + website.colorTheme + '22, ' + website.colorTheme + '44)'">
+      <div class="web-card__preview-icon" [style.color]="website.colorTheme">🌐</div>
+    </div>
+    <div class="web-card__overlay">
+      <a [routerLink]="['/template', website.slug]" class="btn btn-white">View Demo →</a>
+    </div>
+  </div>
+
+  <div class="web-card__body">
+    <div class="web-card__header">
+      <div class="web-card__dot" [style.background]="website.colorTheme"></div>
+      <span class="web-card__category">{{ website.category }}</span>
+    </div>
+    <h3 class="web-card__name">{{ website.name }}</h3>
+    <p class="web-card__desc">{{ website.description }}</p>
+    <div class="web-card__tags">
+      @for (tag of website.tags; track tag) {
+        <span class="web-card__tag">{{ tag }}</span>
+      }
+    </div>
+    <a [routerLink]="['/template', website.slug]" class="web-card__cta">
+      Open Template <span>→</span>
+    </a>
+  </div>
+</div>

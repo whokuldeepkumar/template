@@ -1,0 +1,47 @@
+@if (category(); as cat) {
+  <app-page-header
+    [title]="cat.icon + ' ' + cat.name"
+    [subtitle]="'Explore ' + cat.count + ' premium templates for ' + cat.name"
+    [gradient]="cat.gradient"
+    [breadcrumbs]="[{label:'Home', link:'/'}, {label: cat.name}]"
+  />
+}
+
+<section class="section">
+  <div class="container">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar__search">
+        <span>🔍</span>
+        <input
+          type="text"
+          placeholder="Search templates..."
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+        />
+      </div>
+      <div class="toolbar__right">
+        <span class="toolbar__count">{{ filtered().length }} templates</span>
+        <select [value]="sortBy()" (change)="sortBy.set($any($event.target).value)">
+          <option value="default">Default Order</option>
+          <option value="name">Sort by Name</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    @if (filtered().length) {
+      <div class="grid-3">
+        @for (site of filtered(); track site.slug) {
+          <app-website-card [website]="site" />
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span>🔍</span>
+        <h3>No templates found</h3>
+        <p>Try a different search term</p>
+      </div>
+    }
+  </div>
+</section>

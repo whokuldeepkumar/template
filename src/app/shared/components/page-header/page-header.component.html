@@ -1,0 +1,21 @@
+<div class="page-header" [style.background]="gradient">
+  <div class="page-header__bg"></div>
+  <div class="container page-header__inner">
+    @if (breadcrumbs.length) {
+      <nav class="page-header__breadcrumb">
+        @for (crumb of breadcrumbs; track crumb.label; let last = $last) {
+          @if (crumb.link && !last) {
+            <a [routerLink]="crumb.link">{{ crumb.label }}</a>
+            <span>/</span>
+          } @else {
+            <span [class.active]="last">{{ crumb.label }}</span>
+          }
+        }
+      </nav>
+    }
+    <h1 class="page-header__title">{{ title }}</h1>
+    @if (subtitle) {
+      <p class="page-header__subtitle">{{ subtitle }}</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="container navbar__inner">
+    <a routerLink="/" class="navbar__brand">
+      <span class="navbar__logo">⚡</span>
+      <span class="navbar__name">Knotens Gallery</span>
+    </a>
+
+    <ul class="navbar__links" [class.open]="menuOpen()">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen.set(false)">Home</a></li>
+      <li><a routerLink="/categories" routerLinkActive="active" (click)="menuOpen.set(false)">Categories</a></li>
+      <!-- <li><a href="#featured" (click)="menuOpen.set(false)">Featured</a></li> -->
+      <li><a href="#contact" (click)="menuOpen.set(false)">Contact</a></li>
+      <li><a routerLink="/" class="btn btn-primary nav-cta" (click)="menuOpen.set(false)">Browse All</a></li>
+    </ul>
+
+    <button class="navbar__hamburger" (click)="toggleMenu()" [class.open]="menuOpen()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>

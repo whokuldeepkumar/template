@@ -1,0 +1,90 @@
+<div class="bd">
+  <nav class="bd-nav">
+    <div class="bd-nav__brand">✨ Bright Dental Studio</div>
+    <ul class="bd-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="bd-btn bd-btn--primary">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="bd-hero">
+    <div class="bd-hero__gradient"></div>
+    <div class="bd-container bd-hero__inner">
+      <div class="bd-hero__text">
+        <div class="bd-hero__pill">🌟 Modern Dental Studio</div>
+        <h1>Bright Smiles,<br><span>Brighter Lives</span></h1>
+        <p>Experience next-generation dental care in a relaxing, modern environment. Your comfort is our priority.</p>
+        <a href="#contact" class="bd-btn bd-btn--primary bd-btn--lg">Get Free Consultation →</a>
+      </div>
+      <div class="bd-hero__cards">
+        @for (s of services; track s; let i = $index) {
+          <div class="bd-hero__service-chip" [style.animation-delay]="(i * 0.1) + 's'">{{ s }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-services section" id="services">
+    <div class="bd-container">
+      <h2 class="bd-section-title">Complete Dental Care</h2>
+      <div class="bd-services__grid">
+        <div class="bd-service-item"><span>🦷</span><h3>General Dentistry</h3><p>Comprehensive oral health care for all ages</p></div>
+        <div class="bd-service-item"><span>✨</span><h3>Cosmetic Dentistry</h3><p>Transform your smile with our aesthetic treatments</p></div>
+        <div class="bd-service-item"><span>🔧</span><h3>Restorative Care</h3><p>Implants, crowns and bridges to restore function</p></div>
+        <div class="bd-service-item"><span>📐</span><h3>Orthodontics</h3><p>Invisible aligners and traditional braces</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-faq section" id="faq">
+    <div class="bd-container bd-faq__inner">
+      <div class="bd-faq__header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about dental care</p>
+      </div>
+      <div class="bd-faq__list">
+        @for (faq of faqs; track faq.q; let i = $index) {
+          <div class="bd-faq__item" [class.open]="faq.open">
+            <button class="bd-faq__question" (click)="toggleFaq(i)">
+              {{ faq.q }}
+              <span>{{ faq.open ? '−' : '+' }}</span>
+            </button>
+            @if (faq.open) {
+              <div class="bd-faq__answer">{{ faq.a }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-contact section" id="contact">
+    <div class="bd-container">
+      <div class="bd-contact__card">
+        <h2>Book Your Appointment</h2>
+        <p>Fill in the form and we'll confirm within 2 hours</p>
+        <form class="bd-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select>
+            <option>Choose Service</option>
+            @for (s of services; track s) { <option>{{ s }}</option> }
+          </select>
+          <button type="submit" class="bd-btn bd-btn--primary bd-btn--full">Book Appointment</button>
+        </form>
+        <div class="bd-contact__info">
+          <span>📞 +91 91036 12859</span>
+          <span>📍 Koramangala, Bangalore</span>
+          <span>🕐 Mon–Sun: 8AM–9PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bd-footer">
+    <p>✨ Bright Dental Studio © 2024 | Smile with Confidence</p>
+  </footer>
+</div>

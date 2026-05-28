@@ -1,0 +1,71 @@
+<div class="mn">
+  <nav class="mn-nav">
+    <div class="mn-nav__brand">◻ MODERN NEST</div>
+    <ul class="mn-nav__links">
+      @for (c of collections; track c) { <li><a href="#products">{{ c }}</a></li> }
+      <li><a href="#contact" class="mn-btn">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="mn-hero">
+    <div class="mn-container mn-hero__inner">
+      <div class="mn-hero__content">
+        <span class="mn-hero__tag">Scandinavian Design</span>
+        <h1>Simple.<br>Beautiful.<br>Functional.</h1>
+        <p>Minimalist furniture for modern living. Clean lines, natural materials, timeless design.</p>
+        <a href="#products" class="mn-btn mn-btn--lg">Explore Collection</a>
+      </div>
+      <div class="mn-hero__visual">
+        <div class="mn-hero__room">🏠</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mn-collections section">
+    <div class="mn-container">
+      <h2 class="mn-title">Collections</h2>
+      <div class="mn-collections__grid">
+        @for (c of collections; track c) {
+          <div class="mn-collection">{{ c }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mn-products section" id="products">
+    <div class="mn-container">
+      <h2 class="mn-title">Featured Pieces</h2>
+      <div class="mn-products__grid">
+        @for (p of featured; track p.name) {
+          <div class="mn-product">
+            <div class="mn-product__visual">
+              <div class="mn-product__tag">{{ p.tag }}</div>
+              {{ p.icon }}
+            </div>
+            <div class="mn-product__body">
+              <h3>{{ p.name }}</h3>
+              <div class="mn-product__footer">
+                <span>{{ p.price }}</span>
+                <button class="mn-btn mn-btn--sm">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mn-contact section" id="contact">
+    <div class="mn-container">
+      <div class="mn-contact__inner">
+        <h2>Visit Our Store</h2>
+        <p>📍 Indiranagar, Bangalore | 📞 +91 80 2345 6789 | 🕐 10AM–9PM Daily</p>
+        <a href="mailto:hello@modernnest.in" class="mn-btn mn-btn--lg">hello&#64;modernnest.in</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mn-footer">
+    <p>◻ MODERN NEST © 2024 | Scandinavian Furniture, Bangalore</p>
+  </footer>
+</div>

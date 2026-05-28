@@ -1,0 +1,118 @@
+<div class="ea">
+  <nav class="ea-nav">
+    <div class="ea-nav__brand">📊 Elite Accounting</div>
+    <ul class="ea-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="ea-btn ea-btn--primary">Free Consultation</a></li>
+    </ul>
+  </nav>
+
+  <section class="ea-hero">
+    <div class="ea-container ea-hero__inner">
+      <div class="ea-hero__content">
+        <span class="ea-badge">Chartered Accountants | Est. 2004</span>
+        <h1>Trusted Financial<br>Expertise for Your<br>Business Growth</h1>
+        <p>20+ years of delivering exceptional accounting, tax and advisory services to businesses across India.</p>
+        <div class="ea-hero__actions">
+          <a href="#contact" class="ea-btn ea-btn--primary">Get Free Consultation</a>
+          <a href="#services" class="ea-btn ea-btn--outline">Our Services</a>
+        </div>
+      </div>
+      <div class="ea-hero__stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="ea-hero__stat">
+            <span>{{ stat.value }}</span>
+            <p>{{ stat.label }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ea-services section" id="services">
+    <div class="ea-container">
+      <div class="ea-header">
+        <span class="ea-label">What We Do</span>
+        <h2>Comprehensive Financial Services</h2>
+        <p>From tax planning to business advisory — we handle it all</p>
+      </div>
+      <div class="ea-services__grid">
+        @for (s of services; track s.name) {
+          <div class="ea-service-card">
+            <div class="ea-service-card__icon">{{ s.icon }}</div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ea-about section" id="about">
+    <div class="ea-container">
+      <div class="ea-about__grid">
+        <div class="ea-about__content">
+          <span class="ea-label">About Elite Accounting</span>
+          <h2>Your Trusted Financial Partner Since 2004</h2>
+          <p>Elite Accounting is a premier CA firm with a team of 25+ qualified professionals. We serve startups, SMEs and large corporations with precision and integrity.</p>
+          <p>Our client-first approach ensures personalized solutions that align with your business goals and regulatory requirements.</p>
+          <div class="ea-about__certs">
+            <div class="ea-cert">🏆 ICAI Registered</div>
+            <div class="ea-cert">✓ ISO 9001:2015</div>
+            <div class="ea-cert">⭐ Top CA Firm 2024</div>
+          </div>
+        </div>
+        <div class="ea-about__visual">
+          <div class="ea-about__card">
+            <div class="ea-about__icon">📊</div>
+            <h3>Why Choose Us?</h3>
+            <ul>
+              <li>✓ Dedicated relationship manager</li>
+              <li>✓ 24/7 support availability</li>
+              <li>✓ Transparent pricing</li>
+              <li>✓ Digital-first approach</li>
+              <li>✓ Pan-India presence</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ea-contact section" id="contact">
+    <div class="ea-container">
+      <div class="ea-contact__inner">
+        <div class="ea-contact__info">
+          <h2>Schedule a Free Consultation</h2>
+          <p>Talk to our experts and discover how we can help your business</p>
+          <div class="ea-contact__details">
+            <div>📍 42 Finance Tower, Nariman Point, Mumbai</div>
+            <div>📞 +91 22 6789 0123</div>
+            <div>✉️ info&#64;eliteaccounting.in</div>
+            <div>🕐 Mon–Fri: 9AM – 6PM</div>
+          </div>
+        </div>
+        <form class="ea-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Business Email" />
+          <input type="tel" placeholder="Phone Number" />
+          <input type="text" placeholder="Company Name" />
+          <select>
+            <option>Select Service</option>
+            @for (s of services; track s.name) { <option>{{ s.name }}</option> }
+          </select>
+          <textarea placeholder="Describe your requirements" rows="4"></textarea>
+          <button type="submit" class="ea-btn ea-btn--primary ea-btn--full">Request Consultation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ea-footer">
+    <div class="ea-container">
+      <p>📊 Elite Accounting © 2024 | Chartered Accountants | Mumbai, India</p>
+    </div>
+  </footer>
+</div>

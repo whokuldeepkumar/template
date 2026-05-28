@@ -1,0 +1,79 @@
+<div class="sd">
+  <nav class="sd-nav">
+    <div class="sd-nav__brand">☀️ Sunshine Daycare</div>
+    <ul class="sd-nav__links">
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#enroll">Enroll</a></li>
+      <li><a href="#enroll" class="sd-btn">Enroll Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="sd-hero">
+    <div class="sd-hero__content">
+      <div class="sd-hero__emojis">🌈 ⭐ 🎈 🌸</div>
+      <h1>Where Little Stars<br><span>Shine Bright!</span></h1>
+      <p>A safe, nurturing and fun environment for children aged 2–6 years. Learning through play, every single day!</p>
+      <a href="#enroll" class="sd-btn sd-btn--lg">Enroll Your Child</a>
+    </div>
+  </section>
+
+  <section class="sd-activities section" id="activities">
+    <div class="sd-container">
+      <h2 class="sd-title">Fun Activities</h2>
+      <div class="sd-activities__grid">
+        @for (a of activities; track a.name) {
+          <div class="sd-activity">
+            <div class="sd-activity__icon">{{ a.icon }}</div>
+            <h3>{{ a.name }}</h3>
+            <span>{{ a.age }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-testimonials section" id="testimonials">
+    <div class="sd-container">
+      <h2 class="sd-title">Happy Parents</h2>
+      <div class="sd-testimonials__grid">
+        @for (t of testimonials; track t.parent) {
+          <div class="sd-testimonial">
+            <div class="sd-testimonial__stars">⭐⭐⭐⭐⭐</div>
+            <p>"{{ t.text }}"</p>
+            <div class="sd-testimonial__author">
+              <strong>{{ t.parent }}</strong>
+              <span>Parent of {{ t.child }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-enroll section" id="enroll">
+    <div class="sd-container">
+      <div class="sd-enroll__card">
+        <h2>Enroll Your Child Today!</h2>
+        <p>Limited seats available for 2024–25 batch</p>
+        <form class="sd-enroll__form">
+          <input type="text" placeholder="Child's Name" />
+          <input type="number" placeholder="Child's Age" min="2" max="6" />
+          <input type="text" placeholder="Parent Name" />
+          <input type="tel" placeholder="Phone Number" />
+          <input type="email" placeholder="Email" />
+          <button type="submit" class="sd-btn sd-btn--full">Submit Enrollment</button>
+        </form>
+        <div class="sd-enroll__info">
+          <span>📍 Koramangala, Bangalore</span>
+          <span>📞 +91 80 3456 7890</span>
+          <span>🕐 7AM–7PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sd-footer">
+    <p>☀️ Sunshine Daycare © 2024 | Where Every Child Shines, Bangalore</p>
+  </footer>
+</div>

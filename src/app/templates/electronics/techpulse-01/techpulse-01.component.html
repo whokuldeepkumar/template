@@ -1,0 +1,75 @@
+<div class="tp">
+  <nav class="tp-nav">
+    <div class="tp-nav__brand">⚡ TechPulse</div>
+    <ul class="tp-nav__links">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#deals" class="tp-btn">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="tp-hero">
+    <div class="tp-hero__content">
+      <span class="tp-hero__tag">🔥 Mega Tech Sale — Up to 40% Off</span>
+      <h1>The Future of<br><span>Technology</span><br>is Here</h1>
+      <p>Latest gadgets, best prices, fastest delivery. Your one-stop tech destination.</p>
+      <div class="tp-hero__btns">
+        <a href="#deals" class="tp-btn tp-btn--lg">Shop Deals</a>
+        <a href="#categories" class="tp-btn tp-btn--ghost">Browse All</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-categories section" id="categories">
+    <div class="tp-container">
+      <h2 class="tp-title">Shop by Category</h2>
+      <div class="tp-categories__grid">
+        @for (c of categories; track c.name) {
+          <div class="tp-cat">
+            <div class="tp-cat__icon">{{ c.icon }}</div>
+            <h3>{{ c.name }}</h3>
+            <span>{{ c.count }}+ products</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-deals section" id="deals">
+    <div class="tp-container">
+      <h2 class="tp-title">🔥 Hot Deals</h2>
+      <div class="tp-deals__grid">
+        @for (d of deals; track d.name) {
+          <div class="tp-deal">
+            <div class="tp-deal__badge">-{{ d.discount }}</div>
+            <div class="tp-deal__visual">{{ d.icon }}</div>
+            <div class="tp-deal__body">
+              <h3>{{ d.name }}</h3>
+              <div class="tp-deal__pricing">
+                <span class="tp-deal__price">{{ d.price }}</span>
+                <span class="tp-deal__original">{{ d.original }}</span>
+              </div>
+              <button class="tp-btn tp-btn--full tp-btn--sm">Add to Cart</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-contact section" id="contact">
+    <div class="tp-container">
+      <div class="tp-contact__inner">
+        <h2>Visit Our Store</h2>
+        <p>📍 Electronics Hub, Nehru Place, Delhi | 📞 +91 11 4567 8901 | 🕐 10AM–9PM</p>
+        <p>✉️ support&#64;techpulse.in | 🚚 Free delivery on orders above ₹999</p>
+        <a href="#" class="tp-btn tp-btn--lg">Shop Online</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="tp-footer">
+    <p>⚡ TechPulse Electronics © 2024 | Your Tech Destination, Delhi</p>
+  </footer>
+</div>

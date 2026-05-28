@@ -1,0 +1,91 @@
+<div class="sm">
+  <nav class="sm-nav">
+    <div class="sm-nav__brand">📦 SwiftMove</div>
+    <ul class="sm-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#quote">Get Quote</a></li>
+      <li><a href="#quote" class="sm-btn">Get Free Quote</a></li>
+    </ul>
+  </nav>
+
+  <section class="sm-hero">
+    <div class="sm-container sm-hero__inner">
+      <div class="sm-hero__content">
+        <span class="sm-hero__tag">🏆 IBA Certified | 15+ Years</span>
+        <h1>Move Smarter,<br>Move Safer</h1>
+        <p>India's most trusted packers & movers. Professional, insured, and on-time every time.</p>
+        <div class="sm-hero__btns">
+          <a href="#quote" class="sm-btn sm-btn--lg">Get Free Quote</a>
+          <a href="#services" class="sm-btn sm-btn--outline">Our Services</a>
+        </div>
+        <div class="sm-hero__trust">
+          <span>✓ Fully Insured</span>
+          <span>✓ GPS Tracked</span>
+          <span>✓ On-Time Guarantee</span>
+        </div>
+      </div>
+      <div class="sm-hero__visual">📦</div>
+    </div>
+  </section>
+
+  <section class="sm-services section" id="services">
+    <div class="sm-container">
+      <h2 class="sm-title">Our Services</h2>
+      <div class="sm-services__grid">
+        @for (s of services; track s.name) {
+          <div class="sm-service">
+            <div class="sm-service__icon">{{ s.icon }}</div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sm-process section" id="process">
+    <div class="sm-container">
+      <h2 class="sm-title">How It Works</h2>
+      <div class="sm-process__grid">
+        @for (step of steps; track step.num) {
+          <div class="sm-step">
+            <div class="sm-step__num">{{ step.num }}</div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sm-quote section" id="quote">
+    <div class="sm-container">
+      <div class="sm-quote__card">
+        <h2>Get Your Free Moving Quote</h2>
+        <p>Fill in the details and we'll call you within 30 minutes</p>
+        <form class="sm-quote__form">
+          <div class="sm-form-row">
+            <input type="text" placeholder="From City" />
+            <input type="text" placeholder="To City" />
+          </div>
+          <div class="sm-form-row">
+            <select><option>Home Type</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4+ BHK</option></select>
+            <input type="date" />
+          </div>
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone Number" />
+          <button type="submit" class="sm-btn sm-btn--full">Get Free Quote Now</button>
+        </form>
+        <div class="sm-quote__contact">
+          <span>📞 +91 1800-XXX-XXXX (Toll Free)</span>
+          <span>✉️ quote&#64;swiftmove.in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sm-footer">
+    <p>📦 SwiftMove © 2024 | IBA Certified Packers & Movers | Pan India</p>
+  </footer>
+</div>

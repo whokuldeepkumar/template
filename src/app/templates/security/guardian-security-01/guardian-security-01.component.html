@@ -1,0 +1,87 @@
+<div class="gs">
+  <nav class="gs-nav">
+    <div class="gs-nav__brand">🛡️ GUARDIAN SECURITY</div>
+    <ul class="gs-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="gs-btn">Get Quote</a></li>
+    </ul>
+  </nav>
+
+  <section class="gs-hero">
+    <div class="gs-container gs-hero__inner">
+      <div class="gs-hero__content">
+        <span class="gs-hero__tag">🏆 ISO 9001 Certified | 20+ Years</span>
+        <h1>Your Safety is<br>Our Mission</h1>
+        <p>India's most trusted security agency. Professional, trained, and reliable security solutions for businesses and residences.</p>
+        <div class="gs-hero__btns">
+          <a href="#contact" class="gs-btn gs-btn--lg">Get Free Quote</a>
+          <a href="#services" class="gs-btn gs-btn--outline">Our Services</a>
+        </div>
+        <div class="gs-hero__stats">
+          <div><span>500+</span>Clients</div>
+          <div><span>5000+</span>Guards</div>
+          <div><span>24/7</span>Support</div>
+          <div><span>20+</span>Years</div>
+        </div>
+      </div>
+      <div class="gs-hero__visual">🛡️</div>
+    </div>
+  </section>
+
+  <section class="gs-services section" id="services">
+    <div class="gs-container">
+      <h2 class="gs-title">Security Services</h2>
+      <div class="gs-services__grid">
+        @for (s of services; track s.name) {
+          <div class="gs-service">
+            <div class="gs-service__icon">{{ s.icon }}</div>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-clients section" id="clients">
+    <div class="gs-container">
+      <h2 class="gs-title">Trusted by India's Best</h2>
+      <div class="gs-clients__grid">
+        @for (c of clients; track c) {
+          <div class="gs-client">{{ c }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-contact section" id="contact">
+    <div class="gs-container">
+      <div class="gs-contact__inner">
+        <div class="gs-contact__info">
+          <h2>Get a Free Security Assessment</h2>
+          <p>Our experts will assess your premises and provide a customized security plan.</p>
+          <div class="gs-contact__details">
+            <div>📍 Connaught Place, New Delhi</div>
+            <div>📞 +91 11 2345 6789 (24/7)</div>
+            <div>✉️ info&#64;guardiansecurity.in</div>
+            <div>🚨 Emergency: 1800-XXX-XXXX</div>
+          </div>
+        </div>
+        <form class="gs-contact__form">
+          <input type="text" placeholder="Company / Name" />
+          <input type="email" placeholder="Email" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Service Required</option>@for (s of services; track s.name) { <option>{{ s.name }}</option> }</select>
+          <textarea placeholder="Describe your security requirements..." rows="4"></textarea>
+          <button type="submit" class="gs-btn gs-btn--full">Request Assessment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gs-footer">
+    <p>🛡️ Guardian Security © 2024 | ISO 9001 Certified | New Delhi</p>
+  </footer>
+</div>

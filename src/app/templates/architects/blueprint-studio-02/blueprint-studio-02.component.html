@@ -1,0 +1,82 @@
+<div class="bs">
+  <nav class="bs-nav">
+    <div class="bs-nav__brand">📐 Blueprint Studio</div>
+    <ul class="bs-nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="bs-btn">Hire Us</a></li>
+    </ul>
+  </nav>
+
+  <section class="bs-hero">
+    <div class="bs-container">
+      <div class="bs-hero__inner">
+        <div class="bs-hero__content">
+          <span class="bs-hero__tag">Sustainable Architecture Studio</span>
+          <h1>Building Tomorrow's<br>World Today</h1>
+          <p>Blueprint Studio creates sustainable, innovative architectural solutions that harmonize with nature and community.</p>
+          <a href="#services" class="bs-btn bs-btn--lg">Explore Services</a>
+        </div>
+        <div class="bs-hero__blueprint">
+          <div class="bs-blueprint__grid">
+            @for (i of [1,2,3,4,5,6,7,8,9]; track i) {
+              <div class="bs-blueprint__cell"></div>
+            }
+          </div>
+          <div class="bs-blueprint__icon">📐</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bs-services section" id="services">
+    <div class="bs-container">
+      <h2 class="bs-title">Our Services</h2>
+      <div class="bs-services__grid">
+        @for (s of services; track s) {
+          <div class="bs-service">{{ s }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bs-team section" id="team">
+    <div class="bs-container">
+      <h2 class="bs-title">Our Team</h2>
+      <div class="bs-team__grid">
+        @for (t of team; track t.name) {
+          <div class="bs-team-card">
+            <div class="bs-team-card__icon">{{ t.icon }}</div>
+            <h3>{{ t.name }}</h3>
+            <span>{{ t.role }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bs-contact section" id="contact">
+    <div class="bs-container">
+      <div class="bs-contact__inner">
+        <h2>Start Your Project</h2>
+        <form class="bs-contact__form">
+          <input type="text" placeholder="Name" />
+          <input type="email" placeholder="Email" />
+          <input type="text" placeholder="Project Type" />
+          <textarea placeholder="Project details..." rows="4"></textarea>
+          <button type="submit" class="bs-btn bs-btn--full">Submit Brief</button>
+        </form>
+        <div class="bs-contact__info">
+          <div>📍 Connaught Place, Delhi</div>
+          <div>📞 +91 11 2345 6789</div>
+          <div>✉️ hello&#64;blueprintstudio.in</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bs-footer">
+    <p>📐 Blueprint Studio © 2024 | Sustainable Architecture</p>
+  </footer>
+</div>

@@ -1,0 +1,20 @@
+@if (notFound()) {
+  <div class="not-found">
+    <span>😕</span>
+    <h2>Template Not Found</h2>
+    <p>The template you're looking for doesn't exist.</p>
+    <a routerLink="/" class="btn btn-primary">← Back to Home</a>
+  </div>
+} @else {
+  <!-- Back bar -->
+  <div class="viewer-bar">
+    <div class="container viewer-bar__inner">
+      <a routerLink="/" class="viewer-bar__back">← Back to Gallery</a>
+      @if (website(); as site) {
+        <span class="viewer-bar__name">{{ site.name }}</span>
+        <a [routerLink]="['/category', site.categorySlug]" class="viewer-bar__cat">{{ site.category }}</a>
+      }
+    </div>
+  </div>
+  <!-- Dynamic template renders here via ViewContainerRef -->
+}

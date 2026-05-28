@@ -1,0 +1,75 @@
+<div class="mh">
+  <nav class="mh-nav">
+    <div class="mh-nav__brand">🏍️ MOTO HUB</div>
+    <ul class="mh-nav__links">
+      <li><a href="#bikes">Bikes</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="mh-btn">Book Test Ride</a></li>
+    </ul>
+  </nav>
+
+  <section class="mh-hero">
+    <div class="mh-hero__content">
+      <div class="mh-hero__eyebrow">RIDE. FEEL. LIVE.</div>
+      <h1>Born to<br><span>Ride</span></h1>
+      <p>Premium motorcycle dealership. Find your perfect ride from 50+ models across all categories.</p>
+      <div class="mh-hero__btns">
+        <a href="#bikes" class="mh-btn mh-btn--lg">Browse Bikes</a>
+        <a href="#contact" class="mh-btn mh-btn--ghost">Book Test Ride</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-services section" id="services">
+    <div class="mh-container">
+      <h2 class="mh-title">Our Services</h2>
+      <div class="mh-services__grid">
+        @for (s of services; track s) {
+          <div class="mh-service">{{ s }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-bikes section" id="bikes">
+    <div class="mh-container">
+      <h2 class="mh-title">Featured Bikes</h2>
+      <div class="mh-bikes__grid">
+        @for (b of bikes; track b.name) {
+          <div class="mh-bike">
+            <div class="mh-bike__visual">{{ b.icon }}</div>
+            <div class="mh-bike__body">
+              <span class="mh-bike__type">{{ b.type }} · {{ b.cc }}</span>
+              <h3>{{ b.name }}</h3>
+              <div class="mh-bike__footer">
+                <span>{{ b.price }}</span>
+                <button class="mh-btn mh-btn--sm">Enquire</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-contact section" id="contact">
+    <div class="mh-container">
+      <div class="mh-contact__card">
+        <h2>Book Your Test Ride</h2>
+        <form class="mh-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone" />
+          <select><option>Select Bike</option>@for (b of bikes; track b.name) { <option>{{ b.name }}</option> }</select>
+          <input type="date" />
+          <button type="submit" class="mh-btn mh-btn--full">Book Now</button>
+        </form>
+        <p>📍 Bike Zone, Andheri West, Mumbai | 📞 +91 91036 12859</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mh-footer">
+    <p>🏍️ MOTO HUB © 2024 | Premium Motorcycle Dealership, Mumbai</p>
+  </footer>
+</div>

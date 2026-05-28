@@ -1,0 +1,71 @@
+<div class="ss">
+  <nav class="ss-nav">
+    <div class="ss-nav__brand">🚛 SafeShift</div>
+    <ul class="ss-nav__links">
+      <li><a href="#counters">Why Us</a></li>
+      <li><a href="#plans">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="ss-btn">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <section class="ss-hero">
+    <div class="ss-container">
+      <h1>Premium Relocation<br><span>Made Simple</span></h1>
+      <p>Stress-free moving experience with real-time tracking, full insurance, and dedicated support.</p>
+      <a href="#plans" class="ss-btn ss-btn--lg">View Pricing</a>
+    </div>
+  </section>
+
+  <section class="ss-counters section" id="counters">
+    <div class="ss-container">
+      <div class="ss-counters__grid">
+        @for (c of counters; track c.label) {
+          <div class="ss-counter">
+            <span>{{ c.value }}</span>
+            <p>{{ c.label }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-plans section" id="plans">
+    <div class="ss-container">
+      <h2 class="ss-title">Moving Plans</h2>
+      <div class="ss-plans__grid">
+        @for (plan of plans; track plan.name) {
+          <div class="ss-plan" [class.ss-plan--popular]="plan.popular">
+            @if (plan.popular) { <div class="ss-plan__badge">Most Chosen</div> }
+            <h3>{{ plan.name }}</h3>
+            <p class="ss-plan__desc">{{ plan.desc }}</p>
+            <div class="ss-plan__price">{{ plan.price }}</div>
+            <ul>@for (f of plan.features; track f) { <li>✓ {{ f }}</li> }</ul>
+            <button class="ss-btn ss-btn--full">Book This Plan</button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-contact section" id="contact">
+    <div class="ss-container">
+      <div class="ss-contact__inner">
+        <h2>Book Your Move</h2>
+        <form class="ss-contact__form">
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone" />
+          <input type="text" placeholder="Moving From" />
+          <input type="text" placeholder="Moving To" />
+          <input type="date" />
+          <button type="submit" class="ss-btn ss-btn--full">Confirm Booking</button>
+        </form>
+        <p>📞 +91 1800-XXX-XXXX | ✉️ book&#64;safeshift.in | 🕐 24/7 Support</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ss-footer">
+    <p>🚛 SafeShift © 2024 | Premium Relocation Services | Pan India</p>
+  </footer>
+</div>
